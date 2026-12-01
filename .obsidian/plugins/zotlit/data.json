@@ -19,6 +19,6 @@
     }
   },
   "release.previous-version": "2.2.4",
-  "release.migration-pending": true,
+  "release.migration-pending": false,
   "note.template-conversion-pending": true
 }
