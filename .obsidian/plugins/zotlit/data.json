@@ -14,11 +14,15 @@
       "note.literature-folder": "literatures",
       "citation.references-style": null,
       "note.import-folder": "zotero_notes",
-      "note.import-colored-highlights": false,
-      "note.import-annotations-as-template": false
+      "note.import-colored-highlights": true,
+      "note.import-annotations-as-template": true
     }
   },
   "release.previous-version": "2.2.4",
   "release.migration-pending": false,
-  "note.template-conversion-pending": true
+  "note.template-conversion-pending": true,
+  "server.live-update": true,
+  "server.enabled": true,
+  "welcome.dismissed": false,
+  "welcome.requested": true
 }
