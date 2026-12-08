@@ -1,5 +1,5 @@
 ---
-title: "Cas12m nuclease activation governed by intact RuvC active site and bipartite ssDNA kink"
+title: Cas12m nuclease activation governed by intact RuvC active site and bipartite ssDNA kink
 aliases:
   - Cas12m 核酸酶激活机制深度笔记
   - UnCas12m4a & UnCas12m3 文献精读
