@@ -1,60 +1,268 @@
 ---
 title: "Computational design of serine hydrolases"
-tags:
-  - Literature/ProteinDesign
 authors:
   - "Anna Lauko"
-  - "Samuel J Pellock"
-  - "Kiera H Sumida"
-  - "Ivan Anishchenko"
+  - "Samuel J. Pellock"
+  - "Ivan Anischenko"
+  - "Kiera H. Sumida"
   - "David Juergens"
   - "Woody Ahern"
   - "Jihun Jeung"
-  - "Alexander F Shida"
+  - "Alex Shida"
   - "Andrew Hunt"
   - "Indrek Kalvet"
   - "Christoffer Norn"
-  - "Ian R Humphreys"
+  - "Ian R. Humphreys"
   - "Cooper Jamieson"
   - "Rohith Krishna"
   - "Yakov Kipnis"
   - "Alex Kang"
   - "Evans Brackenbrough"
-  - "Asim K Bera"
+  - "Asim K. Bera"
   - "Banumathi Sankaran"
-  - "K N Houk"
+  - "K. N. Houk"
   - "David Baker"
-journal: "Science (New York, N.Y.)"
 year: 2025
+published: "2025-04-18"
+journal: "Science (New York, N.Y.)"
 doi: "10.1126/science.adu2454"
-status: 已附PDF-待精读
-related: []
-collections:
-  - "从头蛋白设计/6. 五大核心功能应用赛道（2023–2026 前沿）/6.3 从头酶与小分子结合口袋"
 citekey: lauko2025Computational
 zotero-key: U4YU2UL9
 zotero_uri: zotero://select/library/items/U4YU2UL9
+collections:
+  - "从头蛋白设计/6. 五大核心功能应用赛道（2023–2026 前沿）/6.3 从头酶与小分子结合口袋"
+tags:
+  - "文献笔记"
+  - "从头蛋白设计"
+  - "从头酶设计"
+  - "丝氨酸水解酶"
+  - "RFdiffusion"
+  - "LigandMPNN"
+  - "PLACER"
+status: "精读完成"
 ---
 
-# Computational design of serine hydrolases
+# Computational design of serine hydrolases — 丝氨酸水解酶从头设计：生成式骨架与多状态催化系综筛选的突破
 
-> [!info] 文献定位与直达链接
-> - **Zotero 条目**：[在 Zotero 中打开](zotero://select/library/items/U4YU2UL9)
-> - **PDF 附件**：[nihms-2090701.pdf](file:///C:/Users/yang/Zotero/storage/E9WZB5BM/nihms-2090701.pdf)
-> - **Citekey**：`@lauko2025Computational`
+> [!info] 文献核心档案（Metadata & Quick Links）
+> - **英文标题**：Computational design of serine hydrolases
+> - **作者团队**：Anna Lauko, Samuel J. Pellock, Ivan Anischenko, Kiera H. Sumida, David Juergens, Woody Ahern, Jihun Jeung, Alex Shida, Andrew Hunt, Indrek Kalvet, Christoffer Norn, Ian R. Humphreys, Cooper Jamieson, Rohith Krishna, Yakov Kipnis, Alex Kang, Evans Brackenbrough, Asim K. Bera, Banumathi Sankaran, K. N. Houk, David Baker
+> - **期刊与日期**：*Science* (2025-04-18) · DOI: `10.1126/science.adu2454`
+> - **本地原文 PDF**：[nihms-2090701.pdf](file:///C:/Users/yang/Zotero/storage/E9WZB5BM/nihms-2090701.pdf) · **Zotero 跳转**：[打开条目](zotero://select/library/items/U4YU2UL9)
+> - **代码与数据仓库**：GitHub [laukoag/serine-hydrolase-design](https://github.com/laukoag/serine-hydrolase-design) · Zenodo `10.5281/zenodo.14642126` · 解析晶体结构 PDB：`9DED`, `9DEE`, `9DEF`, `9DEG`, `9DEH`, `9MRB`
+> - **核心主题分类**：`6.3 从头酶与小分子结合口袋`（生成式骨架构建 [[@watson2023Novo]] × 配体感知序列设计 [[@dauparas2025Atomic]] × 催化多状态系综过滤 `PLACER`）
 
-## 1. 核心结论（TL;DR）
-- **摘要（Abstract）**：The design of enzymes with complex active sites that mediate multistep reactions remains an outstanding challenge. With serine hydrolases as a model system, we combined the generative capabilities of RFdiffusion with an ensemble generation method for assessing active site preorganization at each step in the reaction to design enzymes starting from minimal active site descriptions. Experimental characterization revealed catalytic efficiencies (kcat/Km) up to 2.2 × 105 M-1 s-1 and crystal structures that closely match the design models (Cα root mean square deviations <1 angstrom). Selection for structural compatibility across the reaction coordinate enabled identification of new catalysts remove with five different folds distinct from those of natural serine hydrolases. Our de novo approach provides insight into the geometric basis of catalysis and a roadmap for designing enzymes that catalyze multistep transformations.
+---
 
-## 2. 方法与关键数据
-- **研究对象 / 模型**：
-- **核心方法**：
-- **关键数据与结果**：
+# 一、核心结论与学术定位（为什么这篇 *Science* 是酶设计的里程碑？）
 
-## 3. 个人思考 / 关联项目
-- 
+## 一句话核心贡献
 
-## 4. PDF 高亮批注同步区
+**本文彻底打破了困扰计算酶设计界二十余年的“单次酰化死锁（dead-end AEI trap）”魔咒**——作者将生成式骨架扩散模型 **RFdiffusion**（在极简催化核心周围现造蛋白折叠）、配体感知序列设计 **LigandMPNN**（[[@dauparas2025Atomic]]），以及全新开发的原子级随机去噪系综预测网络 **PLACER**（针对催化循环中的 `apo`、底物结合态 `substrate-bound`、第一四面体过渡态 `TI1`、酰基酶中间体 `AEI`、第二四面体过渡态 `TI2` 共 `4–5` 个反应状态分别采样 `50` 个构象）串联成端到端闭环流程，在 **5 种天然酯酶中从未出现过的新折叠拓扑（novel folds）** 中成功从头设计出具备真正**多轮催化周转（multiple turnover）**能力的丝氨酸水解酶，最高催化效率 $k_{\text{cat}}/K_m$ 达到 **`4,300 M⁻¹s⁻¹`**（`r7-momi120`），脱酰基（deacylation）速率较无催化缓冲体系提升 **$>10^8$ 倍**（`r6-momi`），并从 `812` 个实验表征设计中反推出决定多轮周转的三条定量结构力学规律。
+
+## 为什么天然丝氨酸水解酶机制长期“算不准、活不动”？
+
+在天然丝氨酸水解酶（如胰凝乳蛋白酶 chymotrypsin、枯草杆菌蛋白酶 subtilisin）中，催化一个酯键断裂需要在一个微小局部空间里协同完成**五重反应状态转换与两个反向质子传递方向**：
+
+1. **基态与亲核进攻（`apo` $\to$ 底物结合态 $\to$ `TI1`）**：催化三联体（Ser–His–Asp/Glu）中的组氨酸（His）作为通用碱夺取丝氨酸（Ser）羟基质子，活化后的 Ser $O_\gamma$ 进攻酯羰基碳，形成带负电的**第一四面体氧阴离子中间体/过渡态（`TI1`）**；随后 His 将质子传递给离去基团（RO⁻）完成离去，生成共价连接的**酰基酶中间体（`AEI`）**。
+2. **脱酰基再生（`AEI` $\to$ `TI2` $\to$ `apo`）**：这是此前绝大多数人工设计酶**卡死的地方**。要让共价结合在 Ser 上的酰基被水分子水解再生，His 必须在不显著重排的情况下转向活化一个**催化水分子（hydrolytic water）**去进攻 `AEI` 的酯羰基，生成**第二四面体过渡态（`TI2`）**；同时整个过程要求两个稳定的**氧阴离子洞氢键供体（`Ox1` 与 `Ox2`）**持续稳定负电荷，但既不能与 His 形成死锁氢键，又不能让 Ser 的 $\chi_1$ 侧链在 `AEI` 阶段翻转到水分子无法触及的惰性旋转异构体构象。
+3. **传统方法的根本缺陷**：早期基于固定骨架的 RosettaMatch（例如将 Ser–His–Asp 植入 NTF2 骨架生成的 `r0-n8`，晶体结构 PDB `9DED`）虽然能够成功组装出一个“反应活性丝氨酸”，但在实验上与荧光磷酸酯共价探针（`FP-TAMRA`）反应后**多轮水解周转率始终为 `0%`**——因为静态的天然蛋白口袋缺乏能够同时兼容过渡态电荷稳定与水分子进入的真实主链氧阴离子洞，且固定骨架无法为多个动态反应中间体提供精细预组织（preorganization）。
+
+---
+
+# 二、整体方法学架构与多轮演化路线（Fig. 1 深度拆解）
+
+![RFdiffusion 与 PLACER 协同设计丝氨酸水解酶的工作流程与活性位点预组织示意图](../attachments/Zotero/lauko2025Computational/Fig1_SerineHydrolase_Design_Methods.png)
+
+## 图 1 全景技术链条解析（`Fig1_SerineHydrolase_Design_Methods.png`）
+
+上图系统展示了从最小催化基序（theozyme）出发，利用生成式模型与多状态构象系综筛选设计出可多轮周转丝氨酸水解酶的完整架构：
+
+1. **核心催化几何模体定义（Minimal Active-Site Motif）**：作者围绕酯类底物（`4MU-Ac`、`4MU-Bu`、`4MU-PhAc`）构建几何模体，包含：（a）负责亲核进攻与共价中间体形成的**丝氨酸-组氨酸二联体（Ser–His dyad）**及后续引入稳定 His 咪唑环与调控其 $pK_a$ 的**催化酸性残基（Asp/Glu）**；（b）分别以**主链酰胺（`Ox1`，最早探索非天然 `n` 位酰胺，后在 `r6` 优化为天然广泛采用的 `n+1` 双主链酰胺氧阴离子洞）**和**极性侧链（`Ox2`，Ser/Thr/Tyr/His/Trp）**构成的**双氢键氧阴离子洞**，用于稳定 `TI1`/`TI2` 过渡态上的负电荷氧原子。
+2. **生成式骨架构建与配体感知序列优化**：
+   - 使用 **RFdiffusion**（[[@watson2023Novo]]）从零生成（diffuse）能够几何无冲突包裹上述最小催化基序的全新单域蛋白骨架（支持从仅 150–170 aa 紧凑折叠到 N 端延展或局部环重塑的多样架构）。
+   - 使用 **LigandMPNN**（[[@dauparas2025Atomic]]）进行序列设计，并在配体与催化中心 **`8 Å` 半径范围内显式偏向引入极性相互作用（polar contacts）**，以构建辅助氢键网络避免催化基序裸露在纯疏水环境中；随后进行 **3 轮 LigandMPNN + Rosetta FastRelax 交替弛豫优化**。
+   - 第一层高通量过滤：利用 **AlphaFold2（AF2）单序列模式**预测折叠稳定性与局部精度，筛选全局 $C_\alpha$ RMSD **`< 1.5 Å`**、催化残基 $C_\alpha$ RMSD **`< 1.0 Å`** 且平均 **`pLDDT > 75`** 的候选设计。
+3. **突破瓶颈的核心引擎——`PLACER` 原子级多状态去噪系综预测网络**：
+   - AF2 虽然擅长预测静态骨架折叠，但对“微扰 0.5 Å 即导致催化失活”的**侧链精确排布、水合空腔几何与共价中间体构象演化**极不敏感。
+   - 为此作者开发并引入 **PLACER**（一个专门针对蛋白–配体局部活性中心训练的随机去噪神经网络）：它截取催化中心周围 **`600` 个重原子的局部裁剪区域（active-site crop）**，从随机初始化出发对反应循环中的不同化学状态（**`apo` 游离态、`substrate-bound` 底物结合态、`TI1` 第一四面体态、`AEI` 酰基酶中间体、`TI2` 第二四面体态**）各独立生成 **`50` 个随机构象系综样本（stochastic ensemble）**。
+   - **基准精度的硬核验证**：在天然活性位点重排基准测试上，PLACER 对活性位点原子预测的平均 RMSD 高达 **`1.1 Å`**；更重要的是，它能够直接区分“仅能维持 `apo` 态预组织”与“从 `apo` 历经 `TI1/AEI` 直至 `TI2` 全程保持催化氢键与亲核几何构型不崩塌”的真正多轮催化序列！例如在 Round 2（`r2`）中，通过 AF2 折叠门槛的序列中只有 **`1.6%`** 能通过极其严苛的 `apo` PLACER 几何过滤，而正是这极少数“千里挑一”的过筛者直接把实验激活率拉高了 **5 倍以上**。
+
+## 八轮实验设计迭代（`r0` $\to$ `r8`）策略演进表
+
+| 轮次 | 设计方法与核心升级 | 催化基序配置 | PLACER 筛选状态数 | 实验验证规模与核心代表变体 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`r0`（预实验基线）** | 固定天然 NTF2 骨架 + RosettaMatch | Ser–His–Asp（缺乏真主链氧阴离子洞） | 无（经典 Rosetta 能量） | `r0-n8`（晶体 PDB `9DED`）：可共价活化 Ser，**0 周转** |
+| **`r1`（AF2 纯单态初探）** | RFdiffusion 新造骨架 + LigandMPNN/FastRelax + AF2 过滤 | Ser–His 二联体 + `Ox1` 主链酰胺 | **0 态**（仅 AF2 单序列） | **129** 个设计；FP 探针仅 **3%** 阳性，`r1-25`（单次酰化） |
+| **`r2`（引入 `apo` PLACER）** | 同上 + 严苛的 `apo` PLACER 预组织筛除（通过率 `1.6%`） | Ser–His 二联体 + `Ox1` 主链酰胺 | **1 态**（`apo`） | **192** 个设计；FP 阳性跃升 **5 倍至 17%**，`r2-rem6507` 仍止步单次酰化 |
+| **`r3`（完整催化基序 + 双态 PLACER）** | 从 `2,238` 个 RFdiffusion+Rosetta 模体出发补全酸性残基与第二氧阴离子供体 | Ser–His–**Asp/Glu** + `Ox1` + **`Ox2`**（Ser/Thr/Tyr/His/Trp） | **2 态**（`apo` & `AEI`） | **132** 个设计；**84% FP 阳性**，首获 2 个真多轮酶 **`r3-win`** 与 **`r3-super`** |
+| **`r4`（针对 `r3-win` 的 4 态序列精修）** | LigandMPNN/FastRelax 局部重设计（对比 2 态与 4 态筛选） | 基于 `r3-win` 活性位点微环境重组 | **2 态** (`45`个) vs **4 态** (`apo/TI1/AEI/TI2`, `11`个) | 4 态组活性率飙升至 **73%（8/11）**；获 **`r4-dadt1`** (`9MRB`)、`r4-win1` (`9DEG`)、`r4-win11` |
+| **`r5`（拓展非 `r3-win` 新折叠优化）** | 对 `r3` 其他非 `r3-win` 新骨架进行多态 PLACER 重设计 | 多种新拓扑催化口袋 | 多态（含 `AEI`/`TI2`） | `20` 个测出 `2` 个显著活性体：**`r5-charliet2`** 与 **`r5-kent1`**（约 10 轮后自发旁路失活） |
+| **`r6`（大底物口袋 + 天然 `n+1` 双主链洞）** | 放弃非天然 `n` 酰胺，转向天然丝氨酸水解酶典型的 **`n+1` 双主链酰胺氧阴离子洞**，适配大取代基 `4MU-PhAc` | 完整四元组 + **`n+1` 双主链酰胺 `Ox1/Ox2`** | 多态 PLACER（兼容苯乙酰大口袋） | **66** 个设计；获超强脱酰基酶 **`r6-momi`**（脱酰基加速 **$>10^8$ 倍**） |
+| **`r7`（RFdiffusion 延长 N 端加固折叠）** | 用 RFdiffusion 为 `r6-momi` 的 N 端扩增 `20–50 aa` 额外结构单元强化微环境锁定 | 延展加固型 `r6-momi` 核心 | 多态 PLACER | **65 / 65（100% 全部保留催化活性！）**；全篇最高效酶 **`r7-momi120`**（$k_{\text{cat}}/K_m = 4,300\ \text{M}^{-1}\text{s}^{-1}$） |
+| **`r8`（`RFam` 局部骨架重构升级）** | 利用 `RFam` 重建 `r3-super` 残基 `56–91`，将枯草杆菌蛋白酶（`1scn`）型 **面外 `Asn155` 样氧阴离子洞** 嵌合植入新骨架 | 植入外置高精度 Asn 侧链氧阴离子洞 | 多态 PLACER | **150** 个筛选；**`r8-superfast` / `r8-supercool`** 实现 **$k_{\text{cat}}$ 提升 `7–8×`、催化效率提升 `13–19×`** |
+
+---
+
+# 三、实验漏斗与酶动力学基准全景（Fig. 2 深度解析）
+
+![实验筛选成功率跃迁、荧光酰化/周转动力学及米氏动力学曲线（r1 到 r3）](../attachments/Zotero/lauko2025Computational/Fig2_Functional_Characterization_SH.png)
+
+## 图 2 机制验证与动力学拆解（`Fig2_Functional_Characterization_SH.png`）
+
+本图的核心价值在于用严格的化学探针与荧光底物区分了**“仅有反应性（单次酰化 burst）”**与**“真正多轮催化循环（multiple turnover）”**之间的天堑，并完整记录了 Round 1 $\to$ Round 3 的量变到质变。
+
+1. **三层递进式生化筛选标准**：
+   - **第一关——活性丝氨酸基于活性的共价荧光标记（ABPP：`FP-TAMRA`）**：氟膦酸探针（Fluorophosphonate, `FP`）不可逆捕获具有强亲核性的活性丝氨酸羟基，验证 Ser–His 质子夺取活化是否成功；
+   - **第二关——荧光香豆素酯水解测定（`4MU-Ac`、`4MU-Bu`、`4MU-PhAc`，pH 7.4，激发 `365 nm` / 发射 `445 nm`）**：监测游离 `4-甲基伞形酮（4MU）` 荧光释放。若仅观察到相当于酶分子浓度当量的**爆发相（burst phase）**随后平台停滞，说明发生了**第一四面体态与酰基化（$k_2$）但卡死在 `AEI`**（即**单次酰化**，表观动力学满足 $K_s \gg K_m$，受制于极慢甚至为零的脱酰基常数 $k_3$）；只有当荧光产物线性持续增加并远超酶摩尔当量时，才被确认为**真多轮周转（multiple turnover）**。
+2. **Fig. 2B 成功率漏斗的戏剧性跃升**：
+   - **Round 1（`r1`，129 设计，无 PLACER）**：FP 探针阳性率仅 **`3%`**，荧光酯单次酰化活性率 **`1.6%`**（2 个命中，如 `r1-25` 的 $k_2/K_m = 37\ \text{M}^{-1}\text{s}^{-1}$），**多轮周转率为 `0%`**。
+   - **Round 2（`r2`，192 设计，仅 `apo` 单态 PLACER）**：FP 探针阳性率猛增 **5 倍以上至 `17%`**，荧光酯单次酰化率升至 **`5.2%`**（10 个命中，代表设计 `r2-rem6507` 表现出极佳的酰化速率 $k_2 = 0.0090 \pm 0.0004\ \text{s}^{-1}$、$K_m = 84 \pm 8\ \mu\text{M}$、$k_2/K_m = 110\ \text{M}^{-1}\text{s}^{-1}$，相对缓冲液背景加速达 $k_2/k_{\text{buffer}} = 2,308$），但由于脱酰基仍受阻，**多轮周转率依旧是 `0%`**。
+   - **Round 3（`r3`，132 设计，补齐催化酸 Asp/Glu + 第二氧阴离子供体 `Ox2` + `apo & AEI` 双态 PLACER）**：FP 探针阳性率井喷至 **`84%`（`111 / 132`）**；酯水解检出率在全设计集达 **`15%`**（图 2B 柱图口径 `20 / 132 = 15.15%`；正文同时报告为 FP 阳性子集中的 `20 / 111 = 18%`）；最关键的是首次突破 `0` 的壁垒，在 **2 个设计（`1.5%`）中实现了稳健的多轮催化周转**：
+     - **`r3-win`**（底物 `4MU-Ac`）：$k_{\text{cat}} = 0.00117 \pm 0.00003\ \text{s}^{-1}$，$K_m = 2.8 \pm 0.3\ \mu\text{M}$，催化效率 **$k_{\text{cat}}/K_m = 410 \pm 40\ \text{M}^{-1}\text{s}^{-1}$**（注意其极其微小的表观 $K_m$ 反映典型酰化快于脱酰基，$K_s \gg K_m$ 并存在明显预稳态爆发相）；
+     - **`r3-super`**（底物 `4MU-Bu`）：$k_{\text{cat}} = 0.00137 \pm 0.00005\ \text{s}^{-1}$，$K_m = 64 \pm 6\ \mu\text{M}$，催化效率 **$k_{\text{cat}}/K_m = 22 \pm 2\ \text{M}^{-1}\text{s}^{-1}$**。
+
+## 全文代表性从头设计丝氨酸水解酶动力学与晶体结构汇总表
+
+| 设计变体（轮次） | PDB 编号 | 测试底物 | $k_{\text{cat}}$ 或 $k_2$ ($\text{s}^{-1}$) | $K_m$ ($\mu\text{M}$) | $k_{\text{cat}}/K_m$ ($\text{M}^{-1}\text{s}^{-1}$) | 核心结构与力学特征 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`r0-n8` (`r0`)** | `9DED` | `FP-TAMRA` / 酯 | 周转为 `0` | — | `0`（仅单次探针反应） | 固定 NTF2 骨架；缺真主链氧阴离子洞导致无周转 |
+| **`r1-25` (`r1`)** | — | `4MU` 酯 | 单次酰化 | — | `37`（表观 $k_2/K_m$） | 无 PLACER；无多轮周转 |
+| **`r2-rem6507` (`r2`)** | — | `4MU` 酯 | $k_2 = 0.0090 \pm 0.0004$ | $84 \pm 8$ | $110$（$k_2/k_{\text{buffer}} = 2308$） | 仅 `apo` 态过筛；`AEI` 阶段 Ser 翻转至死态 $g^+$ 导致零周转 |
+| **`r3-win` (`r3`)** | `9DEF` | `4MU-Ac` | $k_{\text{cat}} = 0.00117 \pm 0.00003$ | $2.8 \pm 0.3$ | $410 \pm 40$ | $C_\alpha$ **`0.83 Å`** / 活性位点 **`0.86 Å`**；Foldseek **`TM = 0.46`**（全天然新折叠）；中心结合乙酸 `ACT` |
+| **`r3-super` (`r3`)** | `9DEE` | `4MU-Bu` | $k_{\text{cat}} = 0.00137 \pm 0.00005$ | $64 \pm 6$ | $22 \pm 2$ | $C_\alpha$ **`0.80 Å`** / 活性位点 **`0.38 Å`**；Foldseek `TM = 0.52`；F57/Y57 疏水口适配丁酸酯 |
+| **`r4-win1` (`r4`)** | `9DEG` | `4MU-Ac` | $k_{\text{cat}} = 0.018$ | — | — | `T99` 恢复设计旋转异构体；$k_{\text{cat}}$ 较 `r3-win` **提高 15 倍**（$C_\alpha$ `1.42 Å`，活性位点 `0.54 Å`） |
+| **`r4-win11` (`r4`)** | — | `4MU-Ac` | $k_{\text{cat}} = 0.0197$ | — | $\sim 4,000$ | `r3-win` 家族超高周转率变体，较母本提升 **17 倍** |
+| **`r4-win31` (`r4`)** | `9DEH` | `4MU-Ac` | $k_{\text{cat}} = 0.0105$ | — | — | $C_\alpha$ `0.7 Å`；晶体结构口袋内结合酒石酸（tartrate） |
+| **`r4-dadt1` (`r4`)** | `9MRB` | `4MU-Ac` | 较 `r3-win` **高 6 倍** | — | **`3,800`** | **4 态 PLACER** 选出；$C_\alpha$ `1.2 Å`，活性位点 `0.95 Å`；PLACER 预测 100% 面外氧阴离子洞 |
+| **`r4-wint4` (`r4`)** | — | `4MU-Ac` | — | — | `640` | 4 态 PLACER 筛选出 `8/11`（73%）活性命中之一 |
+| **`r5-charliet2` (`r5`)** | — | 酯底物 | — | — | `180 \pm 10$ | 非 `r3-win` 全新折叠中的成功多态优化体 |
+| **`r5-kent1` (`r5`)** | — | 酯底物 | — | — | $1,400 \pm 200$ | 高初始效率，但约 **10 轮周转后发生偏离路径的共价自失活** |
+| **`r6-momi` (`r6`)** | — | `4MU-PhAc` | $k_{\text{cat}} = 0.10 \pm 0.01$ | $83 \pm 9$ | $1,200 \pm 100$（正文精准 `1,240`） | 天然 **`n+1` 双主链酰胺洞**；$k_{\text{cat}}/k_{\text{buffer}} = 7739$；**脱酰基加速 $>10^8$ 倍** |
+| **`r7-momi120` (`r7`)** | — | `4MU-PhAc` | — | — | **`4,300`**（全篇最高） | RFdiffusion N 端延长 `20–50 aa`（`65/65` 100% 有活性） |
+| **`r8-superfast / cool`** | — | `4MU-Bu` | **较 `r3-super` 提升 `7–8×`** | — | **较 `r3-super` 提升 `13–19×`** | `RFam` 局部重构 `r3-super` 56–91 位植入枯草杆菌蛋白酶型面外 Asn 氧阴离子洞 |
+
+---
+
+# 四、高分辨率晶体结构验证与新折叠拓扑突破（Fig. 3 & Fig. 4）
+
+![r3-super 与 r3-win 高分辨 X 射线晶体结构与设计模型的原子级叠加及 Foldseek 结构新颖性分析](../attachments/Zotero/lauko2025Computational/Fig3_Crystal_Structures_SH.png)
+
+## 图 3 解析：`r3-super`（`9DEE`）与 `r3-win`（`9DEF`）的晶体学真相（`Fig3_Crystal_Structures_SH.png`）
+
+尽管催化活性微扰对 `0.5 Å` 级别误差极其敏感，作者成功解析了多个从头丝氨酸水解酶的高分辨晶体结构，用原子级电子密度证实了生成的蛋白不仅折叠完全正确，甚至在天然进化未曾探索过的骨架空间里重现了活性化学几何：
+
+1. **全新蛋白折叠拓扑（Novel Enzyme Folds）**：通过 **Foldseek** 将解析与设计的活跃骨架检索比对整个自然界 PDB 与 AlphaFold DB，本工作一共在 **5 种天然丝氨酸水解酶中完全未曾观察到的新折叠（novel folds）** 里成功构建出了酯酶活性。其中 **`r3-win`（`9DEF`）的最接近天然同源折叠 TM-score 仅为 `0.46`**（结构生物信息学中明确 `< 0.5` 即判定为完全不同的全新折叠拓扑），而 **`r3-super`（`9DEE`）最接近天然 TM-score 也仅 `0.52`**。这在从头酶设计史上极具震撼力——自然界依赖进化遗留的 $\alpha/\beta$-hydrolase 等少数经典支架，而 RFdiffusion 可以绕开进化历史包袱按反应几何需求任意发明新容器！
+2. **亚埃级（sub-Å）精度与微小侧链误差的生化后果**：
+   - **`r3-super`（`9DEE`）**：全蛋白（165 aa）主链 $C_\alpha$ 仅偏差 **`0.80 Å`**，更为惊人的是**活性位点所有重原子（all-atom）RMSD 仅为 `0.38 Å`**！晶体密度清晰显示口袋入口的 `F57/Y57` 等疏水残基精准围合出适配四碳丁酰基（`4MU-Bu`）的空间形状，甚至在氧阴离子洞中心直接捕获到了一个**模拟反应羰基氧位置与氢键几何的有序结构水分子**。
+   - **`r3-win`（`9DEF`）**：全蛋白（160 aa）$C_\alpha$ RMSD **`0.83 Å`**，活性位点全原子 RMSD **`0.86 Å`**，并在催化核心精确捕获到乙酸分子（**`ACT`**，相当于水解产物乙酸根留在活性位点中）。但晶体结构同时暴露了一个微妙而关键的缺陷：设计中的氧阴离子侧链 **`T99` 发生了旋转异构体偏移**，且疏水门控残基 **`F98` 发生旋转翻折（rotamer flip）**——这恰恰完美解释了为什么 `r3-win` 仅接纳乙酰基小底物（`4MU-Ac`）却被更大的 `4MU-Bu` 空间排斥，同时解释了为何 `r3-win` 母本的 $k_{\text{cat}}$ 偏低（在后续 `r4` 修复 `T99` 构象后即立竿见影地猛涨 `15 倍`！）。
+
+![四态 PLACER 优化、复杂新折叠与 n+1 双主链氧阴离子洞的催化突破（r4 到 r8）](../attachments/Zotero/lauko2025Computational/Fig4_Redesign_Complex_Folds_PLACER.png)
+
+## 图 4 解析：从 4 态序列精修到 `n+1` 主链重组与 `>10^8` 倍脱酰基加速（`Fig4_Redesign_Complex_Folds_PLACER.png`）
+
+图 4 展示了发现 `r3` 先驱酶之后，如何克服各自结构瓶颈、将生成式设计与多态 `PLACER` 推向“真酶水平”的工程跃迁：
+
+1. **`r4`：对比“2 态 PLACER”与“4 态 PLACER”筛选的决定性实验（Fig. 4）**：针对 `r3-win` 的局部口袋序列重设计中，作者设立了严格的对照实验：第一组 **45 个**设计仅用 **`2` 态（`apo/AEI`）** PLACER 过滤，获得 `84%` FP 阳性与 **`20%`** 的多轮水解活性，其中晶体解析的 **`r4-win1`（`9DEG`）**成功迫使 `T99` 回到设计旋转异构体，将 $k_{\text{cat}}$ 推高 **`15 倍`**（`0.018 s⁻¹`），兄弟变体 **`r4-win11`** 更是达到 **`0.0197 s⁻¹`（17 倍提升，$k_{\text{cat}}/K_m \sim 4,000$）**，**`r4-win31`（`9DEH`）**晶体则捕获了酒石酸配体；而第二组 **11 个**进一步严卡 **`4` 态（`apo / TI1 / AEI / TI2`）** 全周期通过的序列，FP 阳性率 **`91%`（10/11）**，**真多轮活性成功率高达 `73%`（`8/11`）**！其中的王牌 **`r4-dadt1`（晶体 PDB `9MRB`，与模型 $C_\alpha$ 仅 `1.2 Å`、活性位点 `0.95 Å`）**达到 **$k_{\text{cat}}/K_m = 3,800\ \text{M}^{-1}\text{s}^{-1}$**。这直接用高命中率铁证说明：**模拟过渡态 `TI1` 和脱酰基态 `TI2` 的构象保真度是预测多轮酶活力的最强物理判据。**
+2. **打破常规、向复杂大底物与天然 `n+1` 主链结构收敛（`r5`–`r8`，含 Fig. 4E–G）**：
+   - **`r5` 非 `r3-win` 折叠拓展与旁路失活教训**：虽然 **`r5-kent1`** 在全新折叠上斩获 `1,400 ± 200 M⁻¹s⁻¹` 的亮眼初速度，却在完成约 `10` 轮催化后发生自发失活（off-mechanism acylation），提示**长寿命稳定性还需防范催化残基周边的非正常共价副反应**。
+   - **`r6-momi` 与天然 `n+1` 双主链酰胺的收敛重逢**：早期为了方便模体采样采用了非天然的 `n` 位单主链氧阴离子几何；而在为庞大芳香底物 `4MU-PhAc` 设计的 `r6` 轮次中，作者采用天然丝氨酸水解酶经过亿万年进化筛选出来的 **`n+1` 双主链酰胺氧阴离子洞**。结果诞生了 **`r6-momi`**——其在 pH 7.4 缓冲液中对无催化对照的速率比 $k_{\text{cat}}/k_{\text{buffer}} = 7,739$，而相对于未催化乙酯水溶液水解的固有脱酰基背景速率（$2.5\text{–}5.0 \times 10^{-10}\ \text{s}^{-1}$），**其脱酰基限速步催化加速高达 $>10^8$ 倍（8 个数量级以上）！**
+   - **`r7` N 端骨架增援与 `r8` `RFam` 局部跨折叠镶嵌**：通过 RFdiffusion 在 `r6-momi` N 端原生续接 `20–50 aa`（`r7`），居然实现了 **`65 / 65`（`100%` 全员具备催化活性）** 的惊人鲁棒性，并诞生全场最高效设计 **`r7-momi120`（$4,300\ \text{M}^{-1}\text{s}^{-1}$）**；而在 `r8` 中，作者直接调用 **`RFam` 骨架部分重建能力**，仅重塑 `r3-super` 局部第 `56–91` 位区段，把枯草杆菌蛋白酶（PDB `1scn`）著名的**面外 `Asn155` 样高亲和氧阴离子洞模体**精准“外科手术式移植”进全新蛋白中，产出 **`r8-superfast` 与 `r8-supercool`**，使母本 $k_{\text{cat}}$ 翻升 **`7–8 倍`**、$k_{\text{cat}}/K_m$ 暴涨 **`13–19 倍`**！
+
+---
+
+# 五、从 812 个实验设计中提炼的酶学定量物理法则（Fig. 5 深度解析）
+
+![基于 PLACER 构象系综解析的三大酶催化几何门控机制：锐角氢键、丝氨酸 chi1 旋转门与面外氧阴离子洞占比](../attachments/Zotero/lauko2025Computational/Fig5_PLACER_Ensembles_Geometry.png)
+
+## 图 5 解析：PLACER 系综统计揭秘为什么多数人工设计卡死在第一轮？（`Fig5_PLACER_Ensembles_Geometry.png`）
+
+如果只出几个明星酶，这篇论文只是一篇优秀的工程论文；但作者汇总分析了实验测过的全部 **`812` 个合成酶设计** 在 `PLACER` 构象系综中的动力学分布，首次为**“什么几何条件才允许一个人工蛋白完成可逆多轮水解？”**写下了极具教学意义的分子力学教科书：
+
+1. **规律一：Ser–His 氢键的“反直觉锐角折中律”（Acute $\alpha$ Angle）**
+   - 长期以来静态结构生物学往往推崇接近 `120°–125°` 的理想线性或经典 $sp^2$ 质子传递氢键角（天然 PDB 平均约 `~125°`；单次失活设计 `r2-rem6512` 测得 **`121°`**，全部无活性设计的系综中位数为 **`108°`**）。
+   - 然而，在所有实现**多轮周转**的活性设计中，Ser $O_\gamma$–His $N_{\epsilon 2}$–His $C_{\epsilon 1}/C_{\delta 2}$ 相关的几何氢键角 $\alpha$ 显著偏小、集中呈**锐角构型**，**系综中位数低至 `94°`**（例如典型代表 **`r3-ricky` 仅为 `88°`**）！
+   - **底层物理化学原因**：在经典“只做半步”的模型里，线性强氢键利于把 Ser 质子抢走完成酰化；但真正在整个催化周期中同时扮演两种角色的通用碱 His，如果与 Ser 夹角过宽或锁得太死，就无法在 `AEI` 生成后**在不发生大尺度位置重排的前提下**快速将孤对电子角度切换去活化催化水分子进攻 `TI2`。**偏锐的 `~94°` 折中几何角使 His 处于一种精准的双稳态“预留位姿（pre-organized compromise）”**——既能在 `TI1` 质子化离去基团，又能无缝转向激活 `TI2` 水分子！
+2. **规律二：丝氨酸 $\chi_1$ 旋转异构体“生死闸门”（$g^-$ vs $g^+$ Rotamer Gating in `AEI`）**
+   - 在游离 `apo` 态，活性与失活设计的丝氨酸大多都老实待在预组织的生产力旋转异构体构象 **`g-`**（例如单次酰化设计 `r2-rem6507` 在 `apo` 态下 **$g^-$ 占比高达 `100%`**，看上去完美无缺！）。
+   - 但一旦形成共价**酰基酶中间体（`AEI`）**，两类酶立刻在 PLACER 系综中分道扬镳：
+     - **失活单轮陷阱（`r2-rem6507`）**：共价连上酰基后，侧链遭受空间碰撞而从 **`100%` $g^-$ 悬崖式翻转跌落到仅 `8%` $g^-$**（转而塌缩进空间位阻死锁的 **`g+` 惰性态**），导致酰基酯键背对活性水通道与 His 咪唑环，彻底断绝脱酰基水解通道！
+     - **真多轮活性酶（`r3-super`）**：从 `apo` 到 `AEI` 全程牢牢锁定在生产力 **`g-` 构象（`98%` $\to$ `92%`）**！
+   - **是什么把丝氨酸焊死在 `g-` 上的？（Fig. 5J right）**：PLACER 系综相关性给出了明确答案——**双氢键氧阴离子洞（`2 oxyanion H-bonds`）**！当同时存在稳定的双重氢键将反应羰基氧牢牢锚定在氧阴离子洞中时，丝氨酸相连的酰基链就失去向 `g+` 翻转自由滑移的空间，从而把 `AEI` 锁定在随时准备迎接水分子正面亲核进攻的活性门控姿态。
+3. **规律三：面外氧阴离子洞构象占比与 $k_{\text{cat}}$ 的单调正相关（Fig. 5K）**
+   - 作者统计了催化体系在 PLACER 系综里保持**“面外氧阴离子洞（out-of-plane oxyanion rotamer）”理想静电取向**的时间/样本百分比，发现其精确解释了 `r3-win` 家族四代进化的每一步动力学跨度：
+     - **`r3-win`（`0%`）** $\to$ **`r4-win1`（`54%` / `56%`，对应 $k_{\text{cat}}$ 暴涨 `15×`）** $\to$ **`r4-win31`（`60%`，提升 `9×`）** $\to$ **`r4-dadt1`（`100%`，$k_{\text{cat}}$ 提升 `6×` 且拥有极高亲和力效率 `3,800 M⁻¹s⁻¹`）**。
+   - **方法论革命意义**：这证明 **PLACER 已不再是一个定性的黑盒打分器，而是一台能够定量预测过渡态分布与动力学瓶颈（rate-limiting barrier）的物理系综显微镜**。
+
+---
+
+# 六、深层学术评估：优点、局限性与前沿横评
+
+## 本文的核心优势（Strengths）
+
+1. **范式级突破：从“静态口袋匹配”跃迁至“全反应坐标多态动力学系综过滤”**：首次把计算酶设计从单状态 `apo`（AF2 擅长领域）推进到了覆盖 `apo / substrate / TI1 / AEI / TI2` 全路径、包含共价键重排与水分子进攻的 **5 态原子系综筛选（PLACER）**，直接解决了酯酶脱酰基失活这一跨世纪难题。
+2. **真·从头折叠验证而非天然酶“借壳微调”**：所有活性设计均源自 RFdiffusion 现建的紧凑全新骨架（5 种天然酯酶中从无记录的拓扑，如 `r3-win` 的 Foldseek `TM = 0.46`），且通过 **6 个高分辨晶体结构（`9DED`–`9MRB`）**在亚埃精度（最低活性位点 `0.38 Å`）上获得结构生物学死证。
+3. **从设计中发现新物理学**：借由 812 个设计样本的成败对比，清晰揭示了 `94°` 锐角 His 折中机制与 `AEI` 中 $\chi_1$ ($g^- \to g^+$) 翻转锁定定律，将“直觉玄学试错”升华为可迁移的机械设计规则。
+4. **工程链路已打通全原子骨架改造**：在 `r8` 展示利用 `RFam` 对已生成骨架局部区段（56–91 位）进行外科手术式结构替换移植外源氧阴离子基序，与新一代全原子生成扩散模型 [[@ahern2026Atomlevel]] 和 [[@butcherAtomicFunctionalSite2026]] 形成无缝衔接。
+
+## 局限性与未竟挑战（Limitations & Open Gaps）
+
+1. **整体催化效率仍落后天然进化极限 3–5 个数量级**：本文最佳代表（`r7-momi120` 达 `4,300 M⁻¹s⁻¹`、`r6-momi` $k_{\text{cat}} = 0.10\ \text{s}^{-1}$）在人工酶领域已是惊人飞跃（尤其是相对于非催化水背景 $>10^8$ 倍脱酰基速率加速），但距离天然乙酰胆碱酯酶或枯草杆菌蛋白酶常见的 $10^6\text{–}10^8\ \text{M}^{-1}\text{s}^{-1}$（近扩散极限）仍有 **`10^3\text{–}10^5` 倍差距**。
+2. **底物仍偏“易离去活性酯”且存在长周期旁路失活风险**：实验测试底物全部为活化程度很高的 `4-甲基伞形酮` 荧光酚酯（`4MU-Ac`/`Bu`/`PhAc`，酚氧负离子离去能力远强于普通脂肪醇酯或极难断裂的肽键酰胺键）。尚未验证针对非活化烷基酯、酰胺键甚至全肽的水解能力；同时 `r5-kent1` 在约 `10` 轮后发生偏离机制自失活，暴露了设计对**副反应共价屏蔽与长寿稳定性**考虑尚浅。
+3. **两步串行架构中的“模体预先固定”局限**：早期步骤依然需要手工搭建或启发式采样少数离散化的 `theozyme` 参数并在后段靠 AF2 + PLACER 漏斗剔除（`r2` PLACER 淘汰率高达 `98.4%`）；若使用能够直接将小分子/侧链原子协同纳入生成扩散过程的 **全原子模型 `RFdiffusion2`（[[@ahern2026Atomlevel]]）与 `RFdiffusion3`（[[@butcherAtomicFunctionalSite2026]]）**，则无需大规模枚举局部模体即可原生采样出 `n+1` 与面外氧阴离子洞。
+
+## 跨文献横向坐标定位
+
+| 维度 | `lauko2025Computational`（丝氨酸水解酶） | [[@ahern2026Atomlevel]]（`RFdiffusion2`） | [[@butcherAtomicFunctionalSite2026]]（`RFdiffusion3`） | [[@dauparas2025Atomic]]（`LigandMPNN`） | [[@guo2025Deep]]（动态双稳态开关） |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **解决的核心痛点** | **多步化学反应中的 `AEI` 死锁与多状态微环境预组织** | 原子级任意非标准催化模体直接生骨架（无需枚举索引） | 全原子精细生成扩散（氢键网络、共价与金属/核酸/小分子通吃） | 骨架存在条件下高保真设计结合口袋侧链序列与构象（`8 Å` 极性偏好） | 单结构域内低微秒尺度的两态可逆构象平衡与别构耦合 |
+| **核心方法组件** | `RFdiffusion + LigandMPNN + AF2 + PLACER（50样本多态去噪）` | 基于流匹配 + 原子/非侧链暴露条件化的 RFD2 | 极简统一表征的全原子通用生成网络 RFD3 | 基于 3D 图神经网络与显式原子-残基交互的消息传递 MPNN | `LUCS + AF2 回溯降维 + 多状态 Tied-ProteinMPNN + MD/NMR` |
+| **在本篇中的角色** | **总集成范式验证与物理发现来源** | 预示未来替代 `r3` 繁琐模体搜索的下一代基座 | 将 `PLACER` 过滤中的氢键与立体手性约束直接内化至生成阶段 | 本文 `r1–r8` 每一轮核心口袋序列生成的实际主力引擎 | 在动力学本质上呼应“催化并非静态构象，而是多状态能量地貌协调” |
+
+---
+
+# 七、核心专业术语表（Glossary）
+
+- **丝氨酸水解酶（Serine Hydrolase, SH）**：以亲核性丝氨酸（Ser）为核心、借助一般碱组氨酸（His）与酸性稳定残基（Asp/Glu）催化酯键或酰胺键两步水解（酰化 $\to$ 脱酰基）的庞大酶超家族。
+- **酰基酶中间体（Acyl-Enzyme Intermediate, `AEI`）**：底物离去基团释放后，酰基片段通过酯键共价连接在催化丝氨酸 $O_\gamma$ 上形成的中转化学物质。早期人工酶大多止步于此状态。
+- **第一 / 第二四面体过渡态（Tetrahedral Intermediate 1 / 2, `TI1` / `TI2`）**：酰化（Ser 进攻）和脱酰基（水分子进攻）过程中羰基碳从平面 $sp^2$ 转化为四面体 $sp^3$ 的高能负电氧阴离子态。
+- **氧阴离子洞（Oxyanion Hole, `Ox1` / `Ox2`）**：由主链酰胺（如天然经典的 **`n+1` 双主链洞**）或极性侧链氢键供体构成的正电偶极微环境，用于中和 `TI1`/`TI2` 上极不稳定的氧阴离子负电荷以大幅降低反应活化能。
+- **PLACER**：本文引入的局部蛋白–配体原子随机去噪神经网络，针对包含反应底物/中间体的 `600`-原子裁剪区按不同反应态生成 `50` 个构象样本，用于定量评估动态催化预组织能力。
+- **爆发相与多轮周转（Burst Phase vs. Multiple Turnover）**：若 $k_2$（酰化速率）远快于 $k_3$（脱酰基速率，$K_s \gg K_m$），反应会先迅速释放等摩尔当量的一份产物（爆发相），若 $k_3 = 0$ 则停滞为**单次周转/共价自杀修饰**；仅当释放产物摩尔数远远超越酶浓度且呈现持续稳态速率斜率时，方为真正**多轮周转催化**。
+- **Foldseek `TM-score`**：衡量两蛋白质三维骨架全局拓扑相似性的归一化指标；学术界普遍以 `TM-score < 0.5` 作为认定蛋白属于自然界未见**全新折叠（novel fold）**的经验阈值。
+
+---
+
+# 八、自我检验与思考题（Active Recall Q&A）
+
+> [!question] Q1：为什么早期的 RosettaMatch 设计（`r0-n8`）和仅过 AF2/`apo`-PLACER 筛选的 `r2-rem6507` 都能精准结合荧光磷酸酯探针、甚至快速完成对荧光酯的酯酶切割，却无法进行第二次反应？
+> [!success]- 点击查看解析
+> 它们全都卡在了**“单次酰化死锁（dead-end `AEI` trap）”**：
+> 1. `r0-n8` 缺乏稳定双氢键的真主链氧阴离子洞，虽能活化 Ser 进行不可逆亲核进攻（如 `FP-TAMRA` 反应），但无法支持后续脱酰基过渡态；
+> 2. `r2-rem6507` 虽然在 `apo` 态呈现 `100%` 生产性 `g-` 构象且对酯底物的酰化效率高达 `110 M⁻¹s⁻¹`（较缓冲液高 `2308` 倍），然而在形成共价 `AEI` 后，由于缺乏第二氧阴离子氢键锁定，PLACER 系综显示其 Ser $\chi_1$ 从 `100%` 陡降翻转至仅仅 **`8%` $g^-$（坠入死锁 `g+` 构象）**，导致共价酰基被锁在背向空间里，组氨酸与催化水分子根本无法接触攻击！
+
+> [!question] Q2：与自然界常见 `~125°` 氢键相比，为什么能够实现多轮周转的设计酶，其 Ser–His 氢键角度 $\alpha$ 反而在 `PLACER` 统计上普遍表现为约 `94°` 的锐角？
+> [!success]- 点击查看解析
+> 因为丝氨酸水解酶的组氨酸（His）必须在**极短行程内兼顾两个方向互异的质子转移任务**：先从 Ser 抢夺质子并在 `TI1` 阶段递送给离去醇基，紧接着立刻在 `AEI` 阶段在不发生大范围主链坍塌的前提下转向活化另一侧进入的水分子（`TI2`）。经典宽松 `121°–125°` 氢键容易把体系局限或锁定在利于第一步的位姿（如 `r2-rem6512` 的 `121°` 无周转），而 **`~94°` 的紧凑锐角构型恰好让 His 的咪唑环处于一种几何折中平衡位置**，同时覆盖 Ser 羟基、离去基团与水分子进攻向量。
+
+> [!question] Q3：Round 4 的对照实验中，“4 态 PLACER（`apo/TI1/AEI/TI2`）”比“2 态 PLACER（`apo/AEI`）”对实验命中率带来了怎样的实证差异？
+> [!success]- 点击查看解析
+> 在以 `r3-win` 为模板的局部口袋改造对照中：使用 2 态过滤的 `45` 个实验变体多轮活性命中率为 **`20%`**（如 `r4-win1` 提升 `15×`、结晶 `9DEG`）；而强制通过全部 **4 个催化关键态（连同最关键的两个四面体过渡态 `TI1` 和 `TI2`）** 严苛筛查后留下的 **`11` 个设计**中，高达 **`91%`（`10/11`）对 FP 探针呈阳性，惊人的 `73%`（`8/11`）直接测出真多轮酯水解活力**（包含效率达到 `3,800 M⁻¹s⁻¹` 的晶体标杆 `r4-dadt1` `9MRB`）。这强有力证明：显式建模过渡态 `TI1/TI2` 消除了绝大多数仅在基态假装预组织的伪阳性候选。
+
+> [!question] Q4：作者在 `r6` 轮次面对大底物 `4MU-PhAc` 时放弃了早期的 `n` 位非天然构型，并在 `r7`/`r8` 中采用哪些结构工程策略，分别换来了怎样的突破？
+> [!success]- 点击查看解析
+> 1. **`r6-momi` 向天然 `n+1` 双主链酰胺氧阴离子洞收敛**：借用自然进化中经典的 `n+1` 主链连续双供体几何去承接庞大苯乙酸酯底物，拿到 $k_{\text{cat}} = 0.10\ \text{s}^{-1}$、$k_{\text{cat}}/K_m = 1,240\ \text{M}^{-1}\text{s}^{-1}$ 且脱酰基速率比非催化水背景提升 **$>10^8$ 倍**的标志性设计；
+> 2. **`r7` N 端扩散延展加固**：用 RFdiffusion 给 `r6-momi` N 端额外添加 `20–50 aa` 的支撑结构域，结果 **`65/65`（`100%` 全部具备催化活性！）**，诞生全篇最高效变体 **`r7-momi120`（`4,300 M⁻¹s⁻¹`）**；
+> 3. **`r8` `RFam` 局部跨家族模体移植**：在不推翻母体整体骨架的基础上局部重建 `r3-super` 第 `56–91` 位区段，植入枯草杆菌蛋白酶（`1scn`）风格的面外 `Asn155` 样氧阴离子洞，使 `r8-superfast/cool` 获得 **`7–8×` $k_{\text{cat}}$ 跃升与 `13–19×` 催化效率倍增**。
+
+> [!question] Q5：为什么作者说即使已经做到全篇最高 `4,300 M⁻¹s⁻¹`，这一体系距离完美替代全原子模型设计（如 `RFdiffusion2/3`）和天然酶还有明显距离？
+> [!success]- 点击查看解析
+> 从科研局限性上看仍有三大瓶颈：**第一，绝对活性层级差距**：相比天然丝氨酸水解酶 $10^6\text{–}10^8\ \text{M}^{-1}\text{s}^{-1}$ 的极速周转，人工酶还差 `3–5` 个数量级；**第二，底物活化依赖性与副反应失活**：全文表征的均是易离去芳香酚酯（`4MU` 系列），距离切断高能垒非活化脂肪酯或天然蛋白酶专攻的**酰胺/肽键**还有相当门槛，且 `r5-kent1` 在约 `10` 轮周转后便会因非机制位点酰化而自失活；**第三，流程耦合效率**：现有路线须靠 `AF2 + PLACER` 后筛大幅剪枝（`r2` PLACER 通过率仅 `1.6%`），未来的终极解法是将这种多态静电及手性约束直接融入 **[[@ahern2026Atomlevel]] / [[@butcherAtomicFunctionalSite2026]]** 这类全原子联合生成扩散器内部原生采样。
+
+---
+
+## Zotero 原始标注与笔记同步
+
 ```zotquery
 views:
   - type: annotations

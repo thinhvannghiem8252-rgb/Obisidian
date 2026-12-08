@@ -1,46 +1,229 @@
 ---
-title: "Deep learning-guided design of dynamic proteins"
-tags:
-  - Literature/ProteinDesign
+title: "Deep learning–guided design of dynamic proteins"
 authors:
-  - "Amy B Guo"
+  - "Amy B. Guo"
   - "Deniz Akpinaroglu"
-  - "Christina A Stephens"
+  - "Christina A. Stephens"
   - "Michael Grabe"
-  - "Colin A Smith"
-  - "Mark J S Kelly"
+  - "Colin A. Smith"
+  - "Mark J. S. Kelly"
   - "Tanja Kortemme"
-journal: "Science (New York, N.Y.)"
 year: 2025
+published: "2025-05-22"
+journal: "Science (New York, N.Y.)"
 doi: "10.1126/science.adr7094"
-status: 已附PDF-待精读
-related: []
-collections:
-  - "从头蛋白设计/6. 五大核心功能应用赛道（2023–2026 前沿）/6.4 动态构象与可编程开关"
 citekey: guo2025Deep
 zotero-key: IYMT9R2Z
 zotero_uri: zotero://select/library/items/IYMT9R2Z
+collections:
+  - "从头蛋白设计/6. 五大核心功能应用赛道（2023–2026 前沿）/6.4 动态构象与可编程开关"
+tags:
+  - "Literature/ProteinDesign"
+  - "文献笔记"
+  - "从头蛋白设计"
+  - "动态蛋白设计"
+  - "构象开关"
+  - "别构调控"
+  - "NMR"
+  - "分子动力学"
+related: []
+status: "精读完成"
 ---
 
-# Deep learning-guided design of dynamic proteins
+# Deep learning–guided design of dynamic proteins — 深度学习引导的域内动态构象与别构开关从头设计
 
-> [!info] 文献定位与直达链接
-> - **Zotero 条目**：[在 Zotero 中打开](zotero://select/library/items/IYMT9R2Z)
-> - **PDF 附件**：[science.adr7094.pdf](file:///C:/Users/yang/Zotero/storage/2YB3C3KL/science.adr7094.pdf)
-> - **Citekey**：`@guo2025Deep`
+> [!info] 文献核心档案（Metadata & Quick Links）
+> - **英文标题**：Deep learning–guided design of dynamic proteins
+> - **作者团队**：Amy B. Guo, Deniz Akpinaroglu, Christina A. Stephens, Michael Grabe, Colin A. Smith, Mark J. S. Kelly, Tanja Kortemme（UCSF / UC Merced）
+> - **期刊与日期**：*Science* 388 (6749), eadr7094 (2025-05-22) · DOI: `10.1126/science.adr7094`
+> - **本地原文 PDF**：[science.adr7094.pdf](file:///C:/Users/yang/Zotero/storage/2YB3C3KL/science.adr7094.pdf) · **Zotero 跳转**：[打开条目](zotero://select/library/items/IYMT9R2Z)
+> - **开源数据与结构沉积**：PDB `9CIC`, `9CID`, `9CIE`, `9CIF`, `9CIG` · BMRB `31182`–`31186` · Addgene `231958`–`231966` · GitHub [amyguo1997/dynamic_protein_design](https://github.com/amyguo1997/dynamic_protein_design) · Dryad（Ref. 59）
+> - **核心主题分类**：`6.4 动态构象与可编程开关`（超越刚体铰链旋转，实现结构域内部**低微秒尺度**两态可逆切换与正位/别构双调控）
 
-## 1. 核心结论（TL;DR）
-- **摘要（Abstract）**：Deep learning has advanced the design of static protein structures, but the controlled conformational changes that are hallmarks of natural signaling proteins have remained inaccessible to de novo design. Here, we describe a general deep learning-guided approach for de novo design of dynamic changes between intradomain geometries of proteins, similar to switch mechanisms prevalent in nature, with atomic-level precision. We solve four structures that validate the designed conformations, demonstrate modulation of the conformational landscape by orthosteric ligands and allosteric mutations, and show that physics-based simulations are in agreement with deep-learning predictions and experimental data. Our approach demonstrates that new modes of motion can now be realized through de novo design and provides a framework for constructing biology-inspired, tunable, and controllable protein signaling behavior de novo.
+---
 
-## 2. 方法与关键数据
-- **研究对象 / 模型**：
-- **核心方法**：
-- **关键数据与结果**：
+# 一、核心结论与学术定位（为什么域内动态开关如此难造？）
 
-## 3. 个人思考 / 关联项目
-- 
+## 一句话核心贡献
 
-## 4. PDF 高亮批注同步区
+**本文突破了此前“人工开关只能做刚性亚基间大开合或全折叠重排（fold switching）”的局限，首次构建了一套面向单结构域内部（intradomain）精细局部重排的深度学习引导多状态设计框架：**作者从失去原生理切换功能的钙调/肌钙蛋白 C 静态突变体（`1SMG` E41A，**State 1**）出发，利用 Rosetta `LUCS` 从头采样局部互补异构体（**State 2**，`#6306`），再创新性地借助 **AlphaFold2 回溯突变降维 + 位置绑定 ProteinMPNN（Multi-State Design, MSD）** 搜索共享能量双阱的序列空间，意外发现了**位于结合位点 `15 Å` 以外的单个远程别构开关位点（`89` 号位）**——同一折叠家族中仅改动 `89` 号位就能在 **State 2 主导（`S89`）**、**低微秒级两态自发动态平衡（`I89`，$\tau_{\text{ex}} \in 3\text{–}42\ \mu\text{s}$）** 与 **钙离子正位驱动迁移（亲和力在 `S89/N89/I89` 间连续调制 `~10 倍`）** 之间精准切换，经 **NMR 精细结构（`9CIC`–`9CIG`）**、**$R_{1\rho}$ / CPMG 弛豫色散**与 **累计 `36 μs` 分子动力学 + 马尔可夫状态模型（MSM）** 及 **`Frame2seq` 前瞻性点突变（`Y64F`, `K68E`）**交叉印证完全闭环。
+
+## 天然蛋白“域内开关” vs. 过去人工开关的本质差异
+
+| 维度 | 刚体铰链开关 / 结构域互换（如此前 Hinge / LOCKR） | 完整折叠切换（Fold Switching，如慢速转换体） | **本文核心突破：域内局部重排（Intradomain Switch）** |
+| :--- | :--- | :--- | :--- |
+| **运动模式** | 两个刚性折叠块绕铰链轴作刚体旋转或竞争性结合解离（[[@langan2019Novo]]） | 整个二级结构由 $\alpha$-螺旋翻转为 $\beta$-折叠 | **同一单结构域内部局部环重构 + 单根螺旋微旋转/平移（`loop III + helix C`）** |
+| **动态时间尺度** | 毫秒至小时（或配体触发解离调控） | 秒至分钟乃至更慢 | **天然酶/受体别构核心区间：低微秒（$3\text{–}42\ \mu\text{s}$）快速平衡交换** |
+| **设计核心难点** | 模块独立性强，避免冲突相对容易 | 往往伴随部分去折叠与能量势垒过高 | **高度耦合的紧密疏水/极性微环境**：必须在不解折叠且不彻底抹杀某一状态的前提下，同时精微平衡两端亚埃级局部氢键与疏水堆积 |
+| **本文实验验证手段** | SEC-MALS / X 射线静止态双晶 | 圆二色 / 氢氘交换 | **全套 NMR 解结构（`ARTINA` 竟直接解出同一样品的双态构象！）+ $R_{1\rho}$/CPMG + `36 μs` 全原子 MD + 正位/别构双重定量滴定** |
+
+---
+
+# 二、三阶段“物理采样 + 深度学习降维与多态搜索”设计框架（Fig. 1 深度解析）
+
+![深度学习引导的三阶段域内动态蛋白设计流程、单态对照体与位置 89 别构系列概览](../attachments/Zotero/guo2025Deep/Fig1_Dynamic_Protein_Design_Pipeline.png)
+
+## 图 1 方法学三阶段深度拆解（`Fig1_Dynamic_Protein_Design_Pipeline.png`）
+
+1. **模型体系起点（State 1：静态化钙结合支架 `1SMG`）**：
+   - 作者选择经过改造的 N 端肌钙蛋白 C（N-terminal troponin C）**E41A 突变体（PDB `1SMG`）**。野生型原本通过钙结合发生显著构象开放，而 `E41A` 突变将结合位点 I 削弱至毫摩尔级、同时使**结合位点 II 保留微摩尔级 $\text{Ca}^{2+}$ 亲和力且蛋白本身在结合前后不再发生显著构象切换**——这为构筑全新“人工构象动力学”提供了一张干净、非天然机制干扰的静态画布。
+   - **目标重塑区间（Reshaped Region）**：横跨 **`loop III + helix C + Ca2+ 结合位点 II`**（即 `1SMG` 原编号第 `49–72` 位，对应本工作带 4 残基 N 端凝血酶酶切疤痕 `GSHM` 编号体系下的**第 `53–76` 位**；`Ca2+` 位点 II 残基为 `70–76` 与 `81`）。
+2. **Stage 1：物理方法从头构造替代构象（State 2）并实验定标**：
+   - 使用 Rosetta **LUCS（Loop–Helix–Loop Uncoupled Sampling）** 在不破坏主体折叠的前提下对重塑区局部微调、并采样 `2–5 aa` 长度环库，严格筛出**既保持稳定域折叠又能使重塑区发生剧烈位移（$3\text{ Å} < C_\alpha\ \text{RMSD} < 10\text{ Å}$）** 的 **`921` 个候选双态骨架**（平均重塑区位移达 **`7.1 Å` RMSD**）。
+   - 对其中候选骨架针对单一目标 State 2 进行 Rosetta 单态序列设计（变动 `37` 个位点），用酵母表面展示筛选出 **`10 / 11` 个折叠稳定变体**（仅 `#615` 失败）。
+   - 精选标杆单态设计 **`#6306`** 作为设计闭环中的 **State 2 锚点**：在 `#6306` 中，helix C 发生了明显旋转与平移，钙配位环重折叠为部分螺旋化的**无结合能力封闭构型（binding-incompetent）**。核磁共振（NMR）独立解析出的 **`#6306` 溶液结构与 AlphaFold2 预测之间的 $C_\alpha\ \text{RMSD}$ 仅为 `0.98 Å`**，且在最高 **`1 mM Ca²⁺` 条件下结合响应彻底归零**——完美证实 **State 1（结合态 `1SMG`）** 与 **State 2（非结合态 `#6306`）** 在热力学上各自均可实现高稳定实体化！
+3. **Stage 2：AlphaFold2 引导的自由度降维 + `Tied-ProteinMPNN` 多状态序列搜索（核心技术创新！）**：
+   - **为什么不能直接拿 `37` 个差异位点硬做多态设计？** `#6306`（State 2）相对 `1SMG`（State 1）在局部核心差了整整 `37` 个残基——如果把它们全设为同时设计位点，搜索空间过于庞大、两个状态能量难以交叉重叠。
+   - **AF2 回溯突变过滤（Reversion Filtering）**：作者创造性地对这 `37` 个界面位点逐一迭代将 `#6306` 残基**回复突变为 `1SMG` 野生型**，并用 **AlphaFold2（AF2）** 实时监测单步预测结构的构象漂移；只要某位点回溯后预测与 State 2 的 $C_\alpha\ \text{RMSD} < 1.5\ \text{Å}$，即说明该位点并未参与打破两态壁垒（"tolerated"）。仅此一招直接把必须协同优化的设计空间从 **`37` 个位点精炼浓缩到关键的 `25` 个残基**，极大地平滑了双态共享序列盆地！
+   - **位置绑定多状态 ProteinMPNN（Position-Tied MSD）**：将不含 $\text{Ca}^{2+}$ 离子的 State 1 与 State 2 骨架共同输入 **ProteinMPNN**（[[@dauparas2022Robust]]），约束两者共享一条唯一序列，对这 `25` 个位点做概率联合解码（共生成 `104` 条序列，并以 ColabFold 单序列预测校验双态倾向；同时在第 `62` 位偏向引入 `K/R/Q` 以便为 helix C 末端至 `D66` 提供 N-cap 电荷稳定）。
+4. **Stage 3：意外的序列分叉发现——距活性中心 `>15 Å` 的 `89` 号单残基别构开关！**
+   - 作者从高概率多态序列集合中发现了一族极其收敛的“设计系列”：它们的骨架序列较 `1SMG` 相差 `18` 个突变、较亲本 `#6306` 相差 `15` 个突变，**全蛋白其余位点 `100%` 完全相同，唯独第 `89` 号位点（远离 `Ca2+` 结合位点 II 超过 `15 Å`！）的氨基酸种类能够以 AlphaFold2 预测决定整个结构域归属：**
+     - **纯 State 2 倾向组（`S89, D89, E89, N89` 等小极性氢键供体/受体）**：能与 `loop III` 主链形成稳定氢键，将蛋白稳稳拉向封闭态 State 2；
+     - **纯 State 1 倾向组（`I89, A89, F89, K89, L89, V89, W89, Y89` 等较大体积或疏水残基）**：在空间上顶推 `loop III` 远离核心，迫使蛋白向开放的结合能力态 State 1 倾斜；
+     - **中间混合/双态倾向组（`R89, Q89, M89, T89`）**。
+
+---
+
+# 三、实验验证一：NMR 证明 `89` 号单点突变操控毫秒–微秒级双态构象平衡（Fig. 2）
+
+![二维 1H-15N HSQC 共线性轨迹、I89 自发双态 NMR 核磁结构解及 R1rho-CPMG 弛豫色散动态定标](../attachments/Zotero/guo2025Deep/Fig2_TwoState_Equilibrium_Allosteric.png)
+
+## 图 2 解析：从化学位移共线位移到 `ARTINA` 自动解出“同一分子两副骨架”（`Fig2_TwoState_Equilibrium_Allosteric.png`）
+
+如果 AlphaFold2 只预测出了“两个静态答案中的一个”，那么实验上这组 **`89` 号别构系列** 到底是真的处于动力学平衡，还是仅仅静态错折？作者用多维度溶液核磁共振（NMR）给出了生物物理领域最硬核的一组证据：
+
+1. **全景二维 `$^{1}\text{H},^{15}\text{N}$-HSQC` 共线性交换轨迹**：
+   - 将 `I89` 与 `S89` 对比，全长 `92` 个可指认骨架酰胺质子峰中竟然有高达 **`67 / 92`（73%）发生了显著化学位移变化**（$\Delta\delta H_n > 0.03\ \text{ppm}$ 或 $\Delta\delta N > 0.4\ \text{ppm}$），充分表明变化并非局部点扰动，而是**覆盖核心与重塑区的协同全域构象迁移**。
+   - **三点共线（Collinear Shifts）的物理铁证**：在同一张叠加图谱上，**`N89` 变体的交叉峰几乎逐个严丝合缝地落在 `S89`（State 2 端点）与 `I89` 之间的精准直线上！** 在溶液 NMR 热力学里，3 个单点突变系列沿着完全相同的向量方向发生线性位移，是**快速时间尺度双态平衡（fast-exchange two-state equilibrium: $\text{State 1} \rightleftharpoons \text{State 2}$）且布居数比随序列平滑调节**的教科书级指纹特征（而处于慢一点的中间交换区的 **`R89`** 甚至直接出现了特征性信号展宽变弱）。
+2. **`apo` 态与 `holo` 态多组 NMR 三维结构解析（PDB `9CIC`–`9CIG`, BMRB `31182`–`31186`）**：
+   - **`S89`（`apo` 无钙态）**：溶液 NMR 结构完美匹配设计的 **State 2（$C_\alpha\ \text{RMSD} = 1.31\ \text{Å}$）**，`I69` 完全暴露于溶剂；
+   - **`I89`（`apo` 无钙态）的惊人现象**：使用全自动深度学习 NMR 结构解析平台 **`ARTINA`**（不预先给定构象偏置）直接根据原始 NOESY/化学位移谱图构建结构模型时，**`ARTINA` 自发分叉给出了两个同时满足实验核磁共振约束的构象聚类解——提案 #1 完美吻合 State 1（$C_\alpha\ \text{RMSD} = 1.67\ \text{Å}$，疏水核残基 `I69` 深埋内部），而提案 #2 则同时完美吻合 State 2（$C_\alpha\ \text{RMSD} = 1.31\ \text{Å}$，`I69` 暴露）！** 这意味着 `apo` 态 `I89` 在真实溶液中确实同时明显占据着两种相互转换的折叠子态！
+   - **`I89`（`holo` 结合 $\text{Ca}^{2+}$ 态）**：一旦加入过量钙离子，双态共存立刻被单向锁定——实验测得的 `holo` NMR 结构坍缩为单一稳定的 **State 1（$C_\alpha\ \text{RMSD} = 1.34\ \text{Å}$）**。
+3. **`R1ρ`（高达 `3 kHz` 锁场）+ `CPMG` 弛豫色散量化动态时间尺度**：
+   - 仅靠共线 HSQC 能看出两态切换快于毫秒阈值，但究竟有多快？作者对全分子测定了高达 **`3 kHz`** 自旋锁场功率的离共振 **$R_{1\rho}$ 旋转坐标系弛豫色散**与 **CPMG 色散实验**：
+   - 实验不仅直观确认动态交换高度富集在重塑区 **`loop III + helix C` 及其远程耦联位点**，双时间尺度交换模型定量拟合还把这一构象转换的特征交换时间尺度上限严密锁定为：**$\tau_{\text{ex}} \le 42\ \mu\text{s}$**！这证明设计出的蛋白正真实跃动在天然信号蛋白典型的微秒级生理节律上。
+
+---
+
+# 四、实验验证二：钙离子正位调控与 `~10` 倍别构亲和力编程（Fig. 3）
+
+![正位钙离子结合驱动构象景观迁移（State 2 至 State 1）及 89 号位别构调制 10 倍表观 Kd 定量曲线](../attachments/Zotero/guo2025Deep/Fig3_Ligand_Modulated_Landscape.png)
+
+## 图 3 解析：远程点突变与正位配体的“热力学正交叠加”（`Fig3_Ligand_Modulated_Landscape.png`）
+
+一个有用的蛋白开关必须能够接受输入信号（此处即远在 `>15 Å` 外的 `Ca2+` 结合）并给出可读出的平衡输出，同时自身灵敏度应当能够被理性调校。图 3 用严密的化学计量比滴定证明了这种热力学耦合（coupled equilibria）：
+
+1. **正位配体驱动单向迁移（Fig. 3B）**：向 **`I89`、`N89` 与 `S89`** 三组原本处于不同静态偏向位置的样品中逐滴加入至 **`10` 倍摩尔当量 $\text{Ca}^{2+}$** 后，所有三个变体在 HSQC 图谱上的共振峰都**沿着完全一致的共线矢量方向（`State 2` $\to$ `State 1`）整齐推进**！其中本身偏向 `State 1` 的 `I89` 被迅速推向完全饱和的 State 1 终点（并触发如上所述的单一 `1.34 Å` holo 结构）；甚至连本已严重偏向失活态 State 2 的 `S89`，在足够高浓度钙离子作用下也能被正位配体结合自由能拉向 State 1 演化！
+2. **远程别构位点精确编程配体表观结合常数（`~10×` 动态范围，Fig. 3C）**：
+   - 根据经典莫诺-怀曼-尚热（MWC）热力学耦合模型：预先把无钙平衡态（apo equilibrium）往结合能力态 `State 1` 推得越近的变体，结合配体所需支付的“构象形变能量税（conformational reorganization penalty）”就越小，从而表观亲和力越强；反之偏向 `State 2` 者必须先花能量撬动结构转向 `State 1`，导致表观 $K_d$ 显著升高。
+   - 作者利用紧密结合二次解析模型 Eq. (2) 对核心示踪残基 **`V71`** 与 **`D78`** 的 NMR 化学位移扰动（CSP）滴定曲线进行精确拟合：
+     $$\Delta\delta_{\text{obs}} = \Delta\delta_{\max}\frac{(n[P] + [L] + K_d) - \sqrt{(n[P] + [L] + K_d)^2 - 4n[P][L]}}{2n[P]}$$
+   - 定量结果在两个位点上呈现极其优雅的一致阶梯，**横跨近 `10` 倍亲和力调节范围**：
+     - **`S89`（最偏 State 2）**：$K_d = \mathbf{22 \pm 2\ \text{mM}}$（`V71`） / $\mathbf{14.6 \pm 0.4\ \text{mM}}$（`D78`）；
+     - **`N89`（居中平衡）**：$K_d = \mathbf{20 \pm 2\ \text{mM}}$（`V71`） / $\mathbf{11.6 \pm 0.4\ \text{mM}}$（`D78`）；
+     - **`I89`（最偏 State 1）**：$K_d = \mathbf{1.6 \pm 0.2\ \text{mM}}$（`V71`） / $\mathbf{3.9 \pm 0.2\ \text{mM}}$（`D78`）。
+   - 这意味着**在不触动 `Ca2+` 结合口袋内部任何一个配位氨基酸的前提下，仅在 `>15 Å` 外更换单一位点的原子尺寸与极性（`S → N → I`），就能可控调节生物传感器 `~10` 倍的灵敏度！**
+
+---
+
+# 五、全原子 MD（`36 μs`）× `MutInf` × `Frame2seq` 前瞻性理性调谐（Fig. 4）
+
+![累计 36 微秒无偏全原子分子动力学模拟、MutInf 相关二面角网络揭示的两态原子锁定机制及 Frame2seq 前瞻性突变调谐](../attachments/Zotero/guo2025Deep/Fig4_MD_Simulations_Switch_Mechanism.png)
+
+## 图 4 解析：打通“深度学习设计—全原子物理动力学—原子级机制解释与二次改造”闭环（`Fig4_MD_Simulations_Switch_Mechanism.png`）
+
+蛋白质设计界最常遭人质疑的一点是：深度学习模型（如 AF2/MPNN）不懂玻尔兹曼能量权重和过渡态物理势垒。本文在 Fig. 4 上做了一场近乎完美的回应——用总计长达 **`36 μs`** 的无偏全原子分子动力学（MD）验证了 AI 挑出来的序列在物理力场下也真的能自由往返跳变，并借此看清了操控两态平衡的能量机关：
+
+1. **MD 模拟直接观测到无需外部驱动的可逆 `State 1 ↔ State 2` 往返跃迁（Fig. 4A）**：
+   - 使用 GROMACS `2022.5`、蛋白/无序兼容力场及 NPT 300 K 条件（以非重塑稳定内核 `7–17, 20–33, 40–53, 79–90` 对齐，追踪重塑螺旋 `59–69` 的双态 $C_\alpha\ \text{RMSD}$）对 `apo I89` 开展累计 **`36 μs`** 大规模采样并构建 `5`-状态**马尔可夫状态模型（`MSM`, `MSMBuilder v3.8`, `lag time = 200 ns`）**：
+   - 在无钙 **`apo I89`** 轨迹中多次直接捕捉到完整可逆的 **`State 1 ↔ State 2` 自发切换**；MSM 转运平均首次到达时间（MFPT 换算隐含角时间尺度）给出的动力学下界约为 **$\tau_{\text{ex}} \ge \sim 3\ \mu\text{s}$**——与 Fig. 2 NMR 实验测得的上界 **$\tau_{\text{ex}} \le 42\ \mu\text{s}$** 天衣无缝合围成精确区间：**$3\text{–}42\ \mu\text{s}$**！
+   - 反观对照模拟：一旦向 `I89` 加入 **`+Ca2+`**，轨迹便死锁进 `State 1` 盆地；而 **`apo S89`** 模拟则全程稳定停驻在 `State 2` 盆地不跳出，与核磁共振实验结论严丝合缝！
+2. **`MutInf` 互信息网络破解核心别构切换开关（Fig. 4B–C）**：
+   - 为了找出是哪几个原子在物理上充当了两个能量势阱的“门闩”，作者运行 **二面角互信息分析（`MutInf`）** 识别协同运动的残基通讯网络，并在物理三维结构里锁定了**两套相互排斥（mutually exclusive）的状态专属性非共价相互作用网**：
+     - **State 1 的核心稳态锁**：**疏水残基 `I69` 深埋内核** + **芳香环组 `Y64–Y88` 形成面对面 $\pi\text{–}\pi$ 堆积相互作用**；
+     - **State 2 的核心稳态锁**：当 helix C 旋转将 `I69` 暴露于水相溶剂中时，原有芳香堆积瓦解，取而代之的是 **`Y43–Y64–K68–E81` 四残基远程氢键与静电盐桥网络**迅速闭合锁死 State 2！
+3. **`Frame2seq` 零样本前瞻性精准调谐蛋白自由能地貌（`Y64F` & `K68E`，Fig. 4D–F）**：
+   - 既然看懂了开关原子逻辑，作者决定**主动“手术式破坏 State 2 门闩，同时放过 State 1”**，验证可预测的前向理性调控能力！
+   - 使用结构条件化掩码语言模型 **`Frame2seq`**（对两个独立构象分别计算伪对数似然差值，见方法公式 (3)）结合 **`AF2` State 1 pLDDT 升高预测**：
+     $$\text{score} = \log p(x_i = x_i^{\text{wt}} \mid x_{-i}^{\text{wt}}, Y) - \log p(x_i = x_i^{\text{mt}} \mid x_{-i}^{\text{mt}}, Y)$$
+   - 筛选出破坏 `Y43–Y64–K68–E81` 极性氢键/盐桥网但保留 `Y64` 苯环疏水/$\pi$ 堆积支架的理想单点突变 **`Y64F`**（削去形成 State-2 氢键的酚羟基）与 **`K68E`**（电荷反转拆毁 State-2 盐桥）。
+   - **实验检验结果（NMR HSQC 验证）**：将 **`Y64F` 与 `K68E`** 分别导入本已双向平衡的 `I89` 背景后，二维 NMR 化学位移轨迹**无需任何高通量试错，一次性直接沿着原定交换矢量朝着纯净的 `State 1` 方向精准推进！**
+
+---
+
+# 六、全局方法参数、关键方程与定量实验总览表
+
+| 阶段 / 实验方法 | 关键参数与设计配置 | 核心输出指标与实验验证结论 |
+| :--- | :--- | :--- |
+| **State 2 构象发现（Rosetta `LUCS`）** | 基于静态钙结合态 **`1SMG`（E41A）**；重塑区 `53–76`（对应 `1SMG` `49–72`，含 `GSHM` 疤痕）；过滤 $3 < C_\alpha\ \text{RMSD} < 10\ \text{Å}$ | 生成 **`921`** 候选替代结构（平均 **`7.1 Å`**）；酵母筛选 **`10/11`** 表达折叠；单态代表 **`#6306`** NMR `Cα RMSD = 0.98 Å` 且 `1 mM Ca²⁺` 零结合 |
+| **DL 降维 + 多态序列设计（`AF2 + Tied-MPNN`）** | 对 `#6306` 相对 `1SMG` 的 **`37`** 差异位点依次回溯 WT 并用 AF2 检测（保留 $C_\alpha\ \text{RMSD} < 1.5\ \text{Å}$） $\to$ 浓缩至 **`25`** 位点；`104` 条 tied-ProteinMPNN + ColabFold | 发现核心系列全长相差 `18` 突于 `1SMG` / `15` 突于 `#6306`，仅 **`89` 号位（距结合口袋 `>15 Å`）**独立分叉调控构象偏置 |
+| **NMR 结构与溶液平衡（`HSQC` + `ARTINA`）** | 800 MHz 级高场（见 BMRB 沉积 `31182–31186`），`67/92` 主链酰胺显着位移；`ARTINA` 无偏结构求解 | **`S89` `apo`** = State 2（`1.31 Å`）；**`I89` `apo`** 同时分叉解出 State 1（`1.67 Å`, `I69` 包埋）与 State 2（`1.31 Å`, `I69` 暴露）；**`I89` `holo`** = State 1（`1.34 Å`） |
+| **NMR 动态色散与配体滴定** | 离共振 **`R1ρ`（高达 `3 kHz`）+ `CPMG`**；`Ca²⁺` 至 `10 equiv.` 滴定（Eq. 2 紧密结合模型） | 动态交换锁定于 **$\tau_{\text{ex}} \le 42\ \mu\text{s}$**；`S89` $\to$ `N89` $\to$ `I89` 使 `V71`/`D78` 表观 $K_d$ 由 `22/14.6 mM` 降为 **`1.6/3.9 mM`**（**`~10×`** 别构调制） |
+| **全原子 MD + `MSM` + `Frame2seq`** | GROMACS `2022.5`, 300 K, `1-μs` 单条，`I89 apo` 共 **`36 μs`**；`MSMBuilder v3.8` (`5` 态，`200 ns` lag)；`MutInf` 二面角互信息 | 无需偏置真实观察到可逆 **`State 1 ↔ State 2`**（$\tau_{\text{ex}} \ge \sim 3\ \mu\text{s}$，全限定 **`3–42 μs`**）；发现并验证 **`Y64F`/`K68E`** 破坏 `Y43-Y64-K68-E81` 稳健推向 State 1 |
+
+---
+
+# 七、深层学术评估：优点、不足与横向对比
+
+## 本文的核心优势（Strengths）
+
+1. **填补从头蛋白设计最稀缺的物理维度——“高耦合域内微秒动力学”**：相比只需要把几个刚体块拼接起来的 hinge 蛋白，单结构域内部的局部螺旋滚动和环重组涉及十余个密堆积核心残基的自由能高精度相互抵消。本文用实验证明深度学习（AF2 + ProteinMPNN + Frame2seq）能够跨过“只保单态高分、抹平亚稳态”的坍缩陷阱，构建出拥有真正**双势阱低势垒地貌**（$3\text{–}42\ \mu\text{s}$ 转换速率）的可调控开关。
+2. **极富工程智慧的“AF2 回溯降维”技巧**：直接在 `37` 个高度重塑位点上做联合概率优化极易失败或塌缩回单一稳态；通过先用 AF2 判断哪些突变可以安全复原为 State 1 野生型残基，作者**在不破坏 State 2 折叠稳定性的前提下，精准把序列自由度砍至真正关键的 `25` 维**，显著提升了多态概率分布的重叠度，这一思想具有极高的可迁移性。
+3. **验证规格堪称“动态设计黄金标准”**：不仅有四套实测结构（含同一样品在同一实验中直接分叉解出的双态结构！），还有 $R_{1\rho}$ / CPMG、正位/别构双因子滴定、累计 **`36 μs`** 全原子 MD、MSM 动力学定量比对以及前瞻性定点调校，**做到了计算 AI 模型、经典物理力场与溶液实验光谱的三方互相背书（交叉一致闭合）**。
+
+## 局限性与未来待攻克问题（Limitations）
+
+1. **起始模板依赖与尚未脱离天然支架生态**：本方法起点依赖一个已经存在结合位点与近似替代能力的天然蛋白支架（`1SMG`），其重塑机制也带有肌钙蛋白 EF-hand 家族的力学遗产；未来需要进一步检验该方法**能否与全原子骨架从头生成模型（如 [[@ahern2026Atomlevel]] / [[@butcherAtomicFunctionalSite2026]]）结合**，在不依赖任何天然母体骨架的全新设计拓扑中直接生出域内开关。
+2. **钙离子结合亲和力偏弱（毫摩尔级 $K_d \sim 1.6\text{–}22\ \text{mM}$）**：虽然从 `22 mM` 到 `1.6 mM` 展现了清晰的 `~10` 倍别构调谐逻辑，但生理细胞内静息至兴奋状态的游离钙浓度窗口通常在 **百纳摩尔至低微摩尔（$0.1\text{–}10\ \mu\text{M}$）**。作为实际生理或临床生物传感器应用，目前 `mM` 级别的响应门限仍偏高（这很大程度上源于双态重塑本身分摊了原本 `1SMG` 的部分预组织结合自由能）。
+3. **`Frame2seq` / `AF2` 的间接启发式定位，缺乏真正含物理自由能的端到端平衡采样器**：整个流程仍由外挂静态工具组合而成（LUCS + 单态/多态反折 + AF2 验证 + 事后 MD 验证），且 `R89` 等中间交换点仍易遭遇核磁峰严重展宽而缺乏通用快速定量解析手段；期待未来将如 **PLACER（见 [[@lauko2025Computational]]）或 Boltzmann Generators** 等物理能量加权系综模型直接耦合入序列设计损失函数内部。
+
+## 跨文献横向坐标定位
+
+| 比较维度 | `guo2025Deep`（域内动态开关） | [[@lauko2025Computational]]（丝氨酸水解酶） | [[@kortemme2024Novo]]（从头设计综述） | [[@huettemann2026Programming]]（编程生物行为综述） | [[@listov2024Opportunities]]（动态与多态机遇） |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **系统类型** | 单结构域内部螺旋–环重排别构钙开关 | 全新拓扑五重催化态多轮周转水解酶 | 全领域全景纲领综述 | 细胞与信号可编程人工蛋白质系统（同一课题组 Kortemme 综述！） | 前沿瓶颈述评：聚焦动态与多态挑战 |
+| **核心计算范式** | `LUCS + AF2 回溯降维 + Tied-ProteinMPNN + Frame2seq` | `RFdiffusion + LigandMPNN + AF2 + PLACER（50 样本局部去噪）` | 概括多状态能量地貌设计挑战 | 专门讨论将动态构象开关集成入下游逻辑与感应器件 | 明确指出“能量差 ΔΔG 精密调控与溶剂/微秒动力学是下一代难点” |
+| **关键实验标尺** | NMR 双结构解出 + $R_{1\rho}$ / CPMG（`3–42 μs`）+ `~10×` 别构 $K_d$ | `812` 设计统计 + 6 晶体（`9DED`–`9MRB`）+ `4,300 M⁻¹s⁻¹` | 理论框架 | 系统整合蓝图 | 理论预判在本篇（`guo2025Deep`）获得完美示范兑现 |
+
+---
+
+# 八、核心专业术语表（Glossary）
+
+- **域内构象变化（Intradomain Conformational Change）**：不涉及跨结构域整体铰链摆动或亚基解离，仅在同一单折叠结构域内部通过局部螺旋滑移/旋转和环路重组实现的精微三维形态改变，常见于真实变构受体与调节型酶。
+- **正位调控与别构调控（Orthosteric vs. Allosteric Regulation）**：**正位配体**（此处为 $\text{Ca}^{2+}$）直接结合在功能反应口袋（位点 II）中驱动平衡偏移；**别构位点/突变**（此处为远距 **`>15 Å` 的 `89` 号位**以及 **`Y64F`/`K68E`**）通过非物理直接接触的远程残基偶联网络改变双态相对自由能，从而调谐表观亲和力与稳态占比。
+- **快/慢交换与三点共线（Fast Exchange & Collinear Chemical Shift Trajectory）**：当两种构象的互相转换速率远大于二者核磁共振化学位移频率差（$k_{\text{ex}} \gg |\Delta\omega|$）时，核磁峰不再分裂成两套而是合并为按布居数加权平均的单一尖峰；不同突变体仅改变两态比例而不引入第三种未知结构时，其共振峰会在二维 `HSQC` 平面内严格排成一条直线。
+- **`R1ρ` 与 `CPMG` 弛豫色散**：定量测定蛋白质微秒（$\mu\text{s}$）到毫秒（$\text{ms}$）区间动态交换速率的精密 NMR 方法，通过施加不同射频锁场强度 $\omega_{\text{eff}}$ 压制由构象跳跃引起的横向弛豫增宽 $R_{\text{ex}}$，从而拟合出精确的交换时间常数 $\tau_{\text{ex}}$。
+- **马尔可夫状态模型（Markov State Model, `MSM`）**：将海量碎片化无偏分子动力学轨迹按几何特征（此处为重塑螺旋相对不变内核的 `State 1/2` RMSD）离散聚类，再经由马尔可夫转移概率矩阵重整推导出跨越微秒乃至毫秒的宏观态转换平均首次到达时间（MFPT）与稳态分布概率。
+- **`MutInf`（互信息网络分析）**：基于分子动力学轨迹提取残基主侧链二面角分布，计算任意两残基之间旋转自由度的统计相关性（Mutual Information），用于无监督地发掘传导远程别构信号的隐藏动力学通路网络。
+
+---
+
+# 九、自我检验与思考题（Active Recall Q&A）
+
+> [!question] Q1：为什么作者没有直接拿最原始有钙开关效应的野生型肌钙蛋白 C 改造，而是先选用静止突变体 `1SMG`（E41A）作为整个设计的起点？
+> [!success]- 点击查看解析
+> 野生型肌钙蛋白 C 在双钙结合位点原本就具备复杂强烈的天然协同打开机制，若直接在天然可动骨架上设计，极难分清实验观测到的动力学改变究竟源自“人工设计的局部新机制”，还是仅仅借用了进化的残余天然构象本能。而 `1SMG`（E41A 突变体）在结合 $\text{Ca}^{2+}$ 后保持**静态单构象**（仅位点 II 保留微摩尔级结合能力），相当于把系统的原生态运动开关“彻底锁定归零”，从而严格证明后续实验里观测到的微秒动态平衡和别构响应 **100% 是从头重新设计创造的新动力学模式**。
+
+> [!question] Q2：Stage 2 中“AF2 回溯突变过滤（Reversion Filtering）”在多状态序列搜索中起到了什么决定性作用？
+> [!success]- 点击查看解析
+> Rosetta 单态选出的 State 2 标杆 `#6306` 在重塑界面上与 State 1（`1SMG`）相差多达 `37` 个氨基酸，盲目同时重设计这 `37` 个位点会让双态兼容概率变得极为稀薄。作者依次测试将这 `37` 个位置单点改回 `1SMG` 原配序列并用 AF2 检验其是否仍折叠回 State 2（$C_\alpha\ \text{RMSD} < 1.5\ \text{Å}$），把无害的位置回溯锁定为 WT 同源身份，将关键多态设计空间**直接从 `37` 维削减为 `25` 维核心开关区域**，极大地放大了 Tied-ProteinMPNN 搜索双稳态兼容序列的概率密度。
+
+> [!question] Q3：实验上为什么说 `I89` 的无钙 `apo` 态绝不是折叠混乱（molten globule / unfolded），而是清晰分立的有序双态平衡？
+> [!success]- 点击查看解析
+> 有四大铁证相互独立支撑：（1）`S89–N89–I89` 呈现极其清晰的离散二维 `HSQC` 色散峰，且 `N89` 严格坐落在 `S89` 与 `I89` 的**共线性两点连接向量中点上**（无序态不会呈现严格的双向共线迁移）；（2）自动 NMR 结构求解系统 `ARTINA` 不加人为先验偏置，直接从同一管 `apo I89` 实验谱图同时收敛出两条高精度结构路线——分别匹配 **State 1（`1.67 Å`, `I69` 包埋）** 与 **State 2（`1.31 Å`, `I69` 暴露）**；（3）$R_{1\rho}$ / `CPMG` 色散直接把局部交换明确限定在 **$\tau_{\text{ex}} \le 42\ \mu\text{s}$**，而周围内核保持高度刚性；（4）无偏 **`36 μs` 全原子 MD + MSM** 在物理力场下也完美重现了相同的 **`State 1 ↔ State 2`** 可逆跳跃，测出匹配的速率下界（$\tau_{\text{ex}} \ge \sim 3\ \mu\text{s}$）。
+
+> [!question] Q4：图 3 中远程单点突变（`S89` $\to$ `N89` $\to$ `I89`）为何能够在“不修改 `Ca2+` 结合位点 II 任何配位残基”的条件下将钙表观结合常数调节近 `10` 倍？
+> [!success]- 点击查看解析
+> 这正是经典的**双态热力学耦合（Conformational Selection / MWC Coupling）效应**：只有处于开放态 `State 1` 才允许钙离子高效结合，而封闭态 `State 2` 则是结合失能态。第 `89` 号位远在结合口袋 `15 Å` 之外，当它是小极性可成键的 **`S89`** 时，会借氢键拉住 `loop III` 从而把无钙平衡大幅锁定在无结合能力的 `State 2`——钙离子结合时必须额外付出巨大自由能去把蛋白“撬开”到 `State 1`，表现为很弱的表观 $K_d$（`22 / 14.6 mM`）；当它换成大体积疏水且推挤 `loop III` 转向 `State 1` 的 **`I89`** 时，蛋白在无钙时早已预先高比例处于待结合态 `State 1`，节省了绝大部分构象重启能垒，表观亲和力因此直接提升约 `10` 倍至 **`1.6 / 3.9 mM`**。
+
+> [!question] Q5：`MutInf` 网络与 **`Frame2seq`** 是如何在 Fig. 4 中协力实现理性的二次前瞻改造（`Y64F` 与 `K68E`）的？
+> [!success]- 点击查看解析
+> 先由长程 `36 μs` MD 配合 `MutInf` 互信息分析揭示出两组**互斥的原子锁门机制**：State 1 靠 `I69` 包埋与 `Y64–Y88` $\pi\text{–}\pi$ 堆积稳固，而 State 2 靠曝光 `I69` 并闭合 `Y43–Y64–K68–E81` 四残基极性/盐桥网络锁定。理解这层物理机制后，作者用结构条件化掩码语言模型 `Frame2seq` 计算单点突变相对野生型的双态对数似然倾向差值（结合 AF2 State 1 pLDDT 增益），精准挑选出**专门拆毁 State-2 极性氢键/盐桥（砍掉 `Y64` 酚羟基变成 `F`，或电荷反转 `K68` 为负电 `E`）却无伤 `Y64` 苯环支撑 State-1 $\pi\text{–}\pi$ 堆积的 `Y64F` 与 `K68E` 突变**，实测 NMR 验证二者成功将平衡态进一步推向纯净的 State 1。
+
+---
+
+## Zotero 原始标注与笔记同步
+
 ```zotquery
 views:
   - type: annotations

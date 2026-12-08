@@ -12,7 +12,7 @@ tags:
 > - **总文献数**：**39 篇**（涵盖 1997–2026 年六大核心板块）
 > - **本地 PDF 已就绪**：**39 篇**（已存入 Zotero `storage/` 并关联至对应 Obsidian 笔记）
 > - **暂缺 PDF**：**0 篇**（多为 bioRxiv Cloudflare 拦截预印本或早期闭源论文，见文末清单）
-> - **精读同步进度**：**板块一（必读综述与全景展望）7 / 7 篇已完成百科全书式深度精读并同步**（单篇达 300–420+ 行 / 2.6–3.3 万字，涵盖全部原文 Box、Table 完整逐行、Glossary、**31 幅**高清原图逐 Panel 剖析、学术优劣批判及可折叠自测题库）
+> - **精读同步进度**：**16 / 39 篇已完成系统精读并同步（其中 2025/2026 年全部 13 篇文献已 100% 优先完成精读——含 4 篇 2026 必读综述 + 9 篇 2025/2026 核心前沿研究论文；加上 2016–2024 年 3 篇必读综述）**，共嵌合并逐图剖析 **99 幅**高清原图（含扩展数据图与关键附录图）
 > - **Zotero 顶层合集**：`从头蛋白设计`（`LN5NAR7R`）
 > - **关联课程笔记**：[[chapter 0|Chapter 0 导论]] · [[Rosetta 蛋白质结构建模与计算设计：系统学习笔记|Rosetta 系统笔记]]
 
@@ -54,56 +54,56 @@ tags:
 | 2024 | [[@abramson2024Accurate\|Accurate structure prediction of biomolecular interactions with AlphaFold 3]] | Nature | [10.1038/s41586-024-07487-w](https://doi.org/10.1038/s41586-024-07487-w) | ✅ 已附 PDF | [打开](zotero://select/library/items/XUF58Q99) |
 | 2024 | [[@krishna2024Generalized\|Generalized biomolecular modeling and design with RoseTTAFold All-Atom]] | Science (New York, N.Y.) | [10.1126/science.adl2528](https://doi.org/10.1126/science.adl2528) | ✅ 已附 PDF | [打开](zotero://select/library/items/LS2TDIGC) |
 
-## 四、逆向折叠、序列设计与理化性质优化（4 篇）
+## 四、逆向折叠、序列设计与理化性质优化（4 篇 · 2025 年已完成 `1/1`）
 
-| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | PDF 状态 | Zotero |
+| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | 精读与图文状态 | Zotero |
 | :---: | :--- | :--- | :--- | :---: | :---: |
 | 2022 | [[@dauparas2022Robust\|Robust deep learning-based protein sequence design using ProteinMPNN]] | Science (New York, N.Y.) | [10.1126/science.add2187](https://doi.org/10.1126/science.add2187) | ✅ 已附 PDF | [打开](zotero://select/library/items/SGZB5UJX) |
 | 2024 | [[@goverde2024Computational\|Computational design of soluble and functional membrane protein analogues]] | Nature | [10.1038/s41586-024-07601-y](https://doi.org/10.1038/s41586-024-07601-y) | ✅ 已附 PDF | [打开](zotero://select/library/items/YK7PF6VE) |
 | 2024 | [[@dieckhaus2024Transfer\|Transfer learning to leverage larger datasets for improved prediction of protein stability changes]] | Proceedings of the National Academy of Sciences of the United States of America | [10.1073/pnas.2314853121](https://doi.org/10.1073/pnas.2314853121) | ✅ 已附 PDF | [打开](zotero://select/library/items/IWFWTI9M) |
-| 2025 | [[@dauparas2025Atomic\|Atomic context-conditioned protein sequence design using LigandMPNN]] | Nature Methods | [10.1038/s41592-025-02626-1](https://doi.org/10.1038/s41592-025-02626-1) | ✅ 已附 PDF | [打开](zotero://select/library/items/LASUX3SS) |
+| 2025 | [[@dauparas2025Atomic\|Atomic context-conditioned protein sequence design using LigandMPNN]] | Nature Methods | [10.1038/s41592-025-02626-1](https://doi.org/10.1038/s41592-025-02626-1) | ✅ 精读完成（4 图） | [打开](zotero://select/library/items/LASUX3SS) |
 
-## 五、深度生成范式：幻觉、扩散、流匹配与多模态大模型（9 篇）
+## 五、深度生成范式：幻觉、扩散、流匹配与多模态大模型（9 篇 · 2025–2026 年已完成 `4/4`）
 
-| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | PDF 状态 | Zotero |
+| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | 精读与图文状态 | Zotero |
 | :---: | :--- | :--- | :--- | :---: | :---: |
 | 2021 | [[@anishchenko2021Novo\|De novo protein design by deep network hallucination]] | Nature | [10.1038/s41586-021-04184-w](https://doi.org/10.1038/s41586-021-04184-w) | ✅ 已附 PDF | [打开](zotero://select/library/items/MBGFBXXD) |
 | 2023 | [[@watson2023Novo\|De novo design of protein structure and function with RFdiffusion]] | Nature | [10.1038/s41586-023-06415-8](https://doi.org/10.1038/s41586-023-06415-8) | ✅ 已附 PDF | [打开](zotero://select/library/items/CTANQMF9) |
 | 2023 | [[@ingraham2023Illuminating\|Illuminating protein space with a programmable generative model]] | Nature | [10.1038/s41586-023-06728-8](https://doi.org/10.1038/s41586-023-06728-8) | ✅ 已附 PDF | [打开](zotero://select/library/items/IZAN3IFR) |
 | 2023 | [[@madani2023Large\|Large language models generate functional protein sequences across diverse families]] | Nature Biotechnology | [10.1038/s41587-022-01618-2](https://doi.org/10.1038/s41587-022-01618-2) | ✅ 已附 PDF | [打开](zotero://select/library/items/5WPVPFP6) |
 | 2023 | [[@yim2023SE3\|SE(3) diffusion model with application to protein backbone generation]] | Preprint | — | ✅ 已附 PDF | [打开](zotero://select/library/items/9AJV4Z8R) |
-| 2025 | [[@geffner2025Proteina\|Proteina: Scaling Flow-based Protein Structure Generative Models]] | Preprint | — | ✅ 已附 PDF | [打开](zotero://select/library/items/YZM96462) |
-| 2025 | [[@hayes2025Simulating\|Simulating 500 million years of evolution with a language model]] | Science (New York, N.Y.) | [10.1126/science.ads0018](https://doi.org/10.1126/science.ads0018) | ✅ 已附 PDF | [打开](zotero://select/library/items/TA8BTNXD) |
-| 2026 | [[@ahern2026Atomlevel\|Atom-level enzyme active site scaffolding using RFdiffusion2]] | Nature Methods | [10.1038/s41592-025-02975-x](https://doi.org/10.1038/s41592-025-02975-x) | ✅ 已附 PDF | [打开](zotero://select/library/items/8XXN6MVS) |
-| 2026 | [[@butcherAtomicFunctionalSite2026\|Atomic functional site scaffolding in biopolymers with RFdiffusion3]] | Science | [10.1126/science.aeh2982](https://doi.org/10.1126/science.aeh2982) | ✅ 已附 PDF | [打开](zotero://select/library/items/32TPQ9LQ) |
+| 2025 | [[@geffner2025Proteina\|Proteina: Scaling Flow-based Protein Structure Generative Models]] | Preprint | — | ✅ 精读完成（16 图，含附录图） | [打开](zotero://select/library/items/YZM96462) |
+| 2025 | [[@hayes2025Simulating\|Simulating 500 million years of evolution with a language model]] | Science (New York, N.Y.) | [10.1126/science.ads0018](https://doi.org/10.1126/science.ads0018) | ✅ 精读完成（4 图） | [打开](zotero://select/library/items/TA8BTNXD) |
+| 2026 | [[@ahern2026Atomlevel\|Atom-level enzyme active site scaffolding using RFdiffusion2]] | Nature Methods | [10.1038/s41592-025-02975-x](https://doi.org/10.1038/s41592-025-02975-x) | ✅ 精读完成（4 图） | [打开](zotero://select/library/items/8XXN6MVS) |
+| 2026 | [[@butcherAtomicFunctionalSite2026\|Atomic functional site scaffolding in biopolymers with RFdiffusion3]] | Science | [10.1126/science.aeh2982](https://doi.org/10.1126/science.aeh2982) | ✅ 精读完成（4 图） | [打开](zotero://select/library/items/32TPQ9LQ) |
 
-## 六、功能应用赛道 6.1：通用结合蛋白（One-shot Binders）（2 篇）
+## 六、功能应用赛道 6.1：通用结合蛋白（One-shot Binders）（2 篇 · 2025 年已完成 `1/1`）
 
-| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | PDF 状态 | Zotero |
+| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | 精读与图文状态 | Zotero |
 | :---: | :--- | :--- | :--- | :---: | :---: |
 | 2024 | [[@zambaldi2024Novo\|De novo design of high-affinity protein binders with AlphaProteo]] | Preprint | — | ✅ 已附 PDF | [打开](zotero://select/library/items/J582D2K9) |
-| 2025 | [[@pacesa2025Oneshot\|One-shot design of functional protein binders with BindCraft]] | Nature | [10.1038/s41586-025-09429-6](https://doi.org/10.1038/s41586-025-09429-6) | ✅ 已附 PDF | [打开](zotero://select/library/items/Q4SFV35D) |
+| 2025 | [[@pacesa2025Oneshot\|One-shot design of functional protein binders with BindCraft]] | Nature | [10.1038/s41586-025-09429-6](https://doi.org/10.1038/s41586-025-09429-6) | ✅ 精读完成（12 图，含扩展图） | [打开](zotero://select/library/items/Q4SFV35D) |
 
-## 六、功能应用赛道 6.2：从头抗体与纳米抗体（De Novo Antibodies & VHH）（1 篇）
+## 六、功能应用赛道 6.2：从头抗体与纳米抗体（De Novo Antibodies & VHH）（1 篇 · 2026 年已完成 `1/1`）
 
-| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | PDF 状态 | Zotero |
+| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | 精读与图文状态 | Zotero |
 | :---: | :--- | :--- | :--- | :---: | :---: |
-| 2026 | [[@bennett2026Atomically\|Atomically accurate de novo design of antibodies with RFdiffusion]] | Nature | [10.1038/s41586-025-09721-5](https://doi.org/10.1038/s41586-025-09721-5) | ✅ 已附 PDF | [打开](zotero://select/library/items/H5VVZS3F) |
+| 2026 | [[@bennett2026Atomically\|Atomically accurate de novo design of antibodies with RFdiffusion]] | Nature | [10.1038/s41586-025-09721-5](https://doi.org/10.1038/s41586-025-09721-5) | ✅ 精读完成（15 图，含扩展图） | [打开](zotero://select/library/items/H5VVZS3F) |
 
-## 六、功能应用赛道 6.3：从头酶与小分子结合口袋（3 篇）
+## 六、功能应用赛道 6.3：从头酶与小分子结合口袋（3 篇 · 2025 年已完成 `1/1`）
 
-| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | PDF 状态 | Zotero |
+| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | 精读与图文状态 | Zotero |
 | :---: | :--- | :--- | :--- | :---: | :---: |
 | 2023 | [[@yeh2023Novo\|De novo design of luciferases using deep learning]] | Nature | [10.1038/s41586-023-05696-3](https://doi.org/10.1038/s41586-023-05696-3) | ✅ 已附 PDF | [打开](zotero://select/library/items/YEFDYHJD) |
 | 2024 | [[@an2024Binding\|Binding and sensing diverse small molecules using shape-complementary pseudocycles]] | Science (New York, N.Y.) | [10.1126/science.adn3780](https://doi.org/10.1126/science.adn3780) | ✅ 已附 PDF | [打开](zotero://select/library/items/2VSYGXZA) |
-| 2025 | [[@lauko2025Computational\|Computational design of serine hydrolases]] | Science (New York, N.Y.) | [10.1126/science.adu2454](https://doi.org/10.1126/science.adu2454) | ✅ 已附 PDF | [打开](zotero://select/library/items/U4YU2UL9) |
+| 2025 | [[@lauko2025Computational\|Computational design of serine hydrolases]] | Science (New York, N.Y.) | [10.1126/science.adu2454](https://doi.org/10.1126/science.adu2454) | ✅ 精读完成（5 图） | [打开](zotero://select/library/items/U4YU2UL9) |
 
-## 六、功能应用赛道 6.4：动态构象与可编程开关（2 篇）
+## 六、功能应用赛道 6.4：动态构象与可编程开关（2 篇 · 2025 年已完成 `1/1`）
 
-| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | PDF 状态 | Zotero |
+| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | 精读与图文状态 | Zotero |
 | :---: | :--- | :--- | :--- | :---: | :---: |
 | 2019 | [[@langan2019Novo\|De novo design of bioactive protein switches]] | Nature | [10.1038/s41586-019-1432-8](https://doi.org/10.1038/s41586-019-1432-8) | ✅ 已附 PDF | [打开](zotero://select/library/items/U763QLJL) |
-| 2025 | [[@guo2025Deep\|Deep learning-guided design of dynamic proteins]] | Science (New York, N.Y.) | [10.1126/science.adr7094](https://doi.org/10.1126/science.adr7094) | ✅ 已附 PDF | [打开](zotero://select/library/items/IYMT9R2Z) |
+| 2025 | [[@guo2025Deep\|Deep learning-guided design of dynamic proteins]] | Science (New York, N.Y.) | [10.1126/science.adr7094](https://doi.org/10.1126/science.adr7094) | ✅ 精读完成（4 图） | [打开](zotero://select/library/items/IYMT9R2Z) |
 
 ## 六、功能应用赛道 6.5：核心评测基准（Benchmarks）（1 篇）
 
