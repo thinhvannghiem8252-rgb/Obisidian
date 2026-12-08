@@ -12,20 +12,27 @@ tags:
 > - **总文献数**：**39 篇**（涵盖 1997–2026 年六大核心板块）
 > - **本地 PDF 已就绪**：**39 篇**（已存入 Zotero `storage/` 并关联至对应 Obsidian 笔记）
 > - **暂缺 PDF**：**0 篇**（多为 bioRxiv Cloudflare 拦截预印本或早期闭源论文，见文末清单）
+> - **精读同步进度**：**板块一（必读综述与全景展望）7 / 7 篇已完成百科全书式深度精读并同步**（单篇达 300–420+ 行 / 2.6–3.3 万字，涵盖全部原文 Box、Table 完整逐行、Glossary、**31 幅**高清原图逐 Panel 剖析、学术优劣批判及可折叠自测题库）
 > - **Zotero 顶层合集**：`从头蛋白设计`（`LN5NAR7R`）
 > - **关联课程笔记**：[[chapter 0|Chapter 0 导论]] · [[Rosetta 蛋白质结构建模与计算设计：系统学习笔记|Rosetta 系统笔记]]
 
-## 一、必读综述与全景展望（Reviews & Perspectives）（7 篇）
+## 一、必读综述与全景展望（Reviews & Perspectives）（7 篇 · ✅ 全部精读完成）
 
-| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | PDF 状态 | Zotero |
+| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | 精读与图文状态 | Zotero |
 | :---: | :--- | :--- | :--- | :---: | :---: |
-| 2016 | [[@huang2016Coming\|The coming of age of de novo protein design]] | Nature | [10.1038/nature19946](https://doi.org/10.1038/nature19946) | ✅ 已附 PDF | [打开](zotero://select/library/items/HBZGF7QA) |
-| 2024 | [[@kortemme2024Novo\|De novo protein design-From new structures to programmable functions]] | Cell | [10.1016/j.cell.2023.12.028](https://doi.org/10.1016/j.cell.2023.12.028) | ✅ 已附 PDF | [打开](zotero://select/library/items/52V8GCVV) |
-| 2024 | [[@listov2024Opportunities\|Opportunities and challenges in design and optimization of protein function]] | Nature Reviews. Molecular Cell Biology | [10.1038/s41580-024-00718-y](https://doi.org/10.1038/s41580-024-00718-y) | ✅ 已附 PDF | [打开](zotero://select/library/items/6MG8UPTB) |
-| 2026 | [[@gao2026Novo\|De novo protein design: a transformative frontier in clinical protein applications]] | Journal of Translational Medicine | [10.1186/s12967-026-07784-0](https://doi.org/10.1186/s12967-026-07784-0) | ✅ 已附 PDF | [打开](zotero://select/library/items/UR7S72BN) |
-| 2026 | [[@huettemann2026Programming\|Programming biological behavior with AI-guided de novo protein design]] | Molecular Cell | [10.1016/j.molcel.2026.08.027](https://doi.org/10.1016/j.molcel.2026.08.027) | ✅ 已附 PDF | [打开](zotero://select/library/items/MREXJP9G) |
-| 2026 | [[@yang2026Present\|The past, present and future of de novo protein design]] | Nature | [10.1038/s41586-026-10328-7](https://doi.org/10.1038/s41586-026-10328-7) | ✅ 已附 PDF | [打开](zotero://select/library/items/48MT2JXL) |
-| 2026 | [[@jiang2026Unexpected\|Unexpected Applications of AlphaFold in Molecular Sciences]] | Annual Review of Biochemistry | [10.1146/annurev-biochem-051424-071952](https://doi.org/10.1146/annurev-biochem-051424-071952) | ✅ 已附 PDF | [打开](zotero://select/library/items/JP4RFM5S) |
+| 2016 | [[@huang2016Coming\|The coming of age of de novo protein design]] | Nature | [10.1038/nature19946](https://doi.org/10.1038/nature19946) | ✅ 精读完成（6 图） | [打开](zotero://select/library/items/HBZGF7QA) |
+| 2024 | [[@kortemme2024Novo\|De novo protein design-From new structures to programmable functions]] | Cell | [10.1016/j.cell.2023.12.028](https://doi.org/10.1016/j.cell.2023.12.028) | ✅ 精读完成（4 图） | [打开](zotero://select/library/items/52V8GCVV) |
+| 2024 | [[@listov2024Opportunities\|Opportunities and challenges in design and optimization of protein function]] | Nature Reviews. Molecular Cell Biology | [10.1038/s41580-024-00718-y](https://doi.org/10.1038/s41580-024-00718-y) | ✅ 精读完成（6 图） | [打开](zotero://select/library/items/6MG8UPTB) |
+| 2026 | [[@gao2026Novo\|De novo protein design: a transformative frontier in clinical protein applications]] | Journal of Translational Medicine | [10.1186/s12967-026-07784-0](https://doi.org/10.1186/s12967-026-07784-0) | ✅ 精读完成（3 图） | [打开](zotero://select/library/items/UR7S72BN) |
+| 2026 | [[@huettemann2026Programming\|Programming biological behavior with AI-guided de novo protein design]] | Molecular Cell | [10.1016/j.molcel.2026.08.027](https://doi.org/10.1016/j.molcel.2026.08.027) | ✅ 精读完成（4 图） | [打开](zotero://select/library/items/MREXJP9G) |
+| 2026 | [[@yang2026Present\|The past, present and future of de novo protein design]] | Nature | [10.1038/s41586-026-10328-7](https://doi.org/10.1038/s41586-026-10328-7) | ✅ 精读完成（4 图） | [打开](zotero://select/library/items/48MT2JXL) |
+| 2026 | [[@jiang2026Unexpected\|Unexpected Applications of AlphaFold in Molecular Sciences]] | Annual Review of Biochemistry | [10.1146/annurev-biochem-051424-071952](https://doi.org/10.1146/annurev-biochem-051424-071952) | ✅ 精读完成（4 图） | [打开](zotero://select/library/items/JP4RFM5S) |
+
+> [!tip] 板块一七篇综述阅读坐标与互补图谱
+> - **十年历史正统纵线**：[[@huang2016Coming|Huang & Baker 2016]]（Rosetta 物理建模成年礼） $\longrightarrow$ [[@yang2026Present|Yang & Baker 2026]]（AI 时代十年成果检阅：折叠/组装/结合接近解决，酶与非平衡分子机器是下一主战场）。
+> - **工程原则与细胞反应网络纵线**：[[@kortemme2024Novo|Kortemme 2024]]（提出可调/可控/模块化三原则） $\longrightarrow$ [[@huettemann2026Programming|Huettemann & Kortemme 2026]]（迈向多组分反应网络、零级超敏性与动力学校验）。
+> - **冷静批判与基础底座视角**：[[@listov2024Opportunities|Listov & Fleishman 2024]]（天然酶优化双轮驱动 + PDB 统计揭示从头蛋白偏小/偏 $\alpha$-螺旋/缺氢键短板）；[[@jiang2026Unexpected|Jiang & Wei 2026]]（AlphaFold 1–3 跨界应用与 PROTAC 小界面/IDP/ipTM 陷阱剖析）。
+> - **临床药学转化视角**：[[@gao2026Novo|Gao et al. 2026]]（系统剖析 PK/PD、30 kDa 肾清除半衰期、免疫原性、CMC/GMP 与 19 项动物/临床管线）。
 
 ## 二、物理建模奠基时代（1997–2022）（2 篇）
 
