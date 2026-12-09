@@ -1,29 +1,26 @@
----
-title: "肿瘤代谢文献全景导航"
-tags:
-  - MOC
-  - TumorMetabolism
-  - Literature
----
+# 肿瘤代谢文献全景导航（MOC）
 
-# 肿瘤代谢文献全景导航
+> [!summary] 合集定位与精读进展
+> - **Zotero 合集**：`肿瘤代谢`（Collection Key: `4ARYLBEG`），共计 96 篇文献；其中**八大核心专题共 52 篇**（47 篇已附本地 PDF，5 篇暂缺 PDF 保留原条目不盲写），第九部分顶层既有文献（44 篇）本次保持原状。
+> - **当前同步进展（按专题分批验收）**：**✅ 专题一（5/5 有 PDF 精读完成）**；专题二至八（待完成 42/42）。总进展：`5 / 47` 篇精读完成。
+> - **笔记与附件目录**：笔记位于 `D:\Bingxin yang\literatures\@<citekey>.md`；250 DPI 原图裁剪位于 `D:\Bingxin yang\attachments\Zotero\<citekey>\`。
 
-> [!summary] 同步总览
-> - **八大核心专题文献**：**52 篇**（已附本地 PDF：**47 篇**，暂缺 PDF：**5 篇**，均已保留）
-> - **合集总计（含顶层直属既有文献）**：**96 篇**（已附本地 PDF：**78 篇**）
-> - **Zotero 顶层合集**：`肿瘤代谢`（`4ARYLBEG`）
+## 一、顶层综述与学科概念框架（7 篇 · ✅ 5/5 有 PDF 精读完成，2 篇暂缺）
 
-## 一、顶层综述与学科概念框架（7 篇）
-
-| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | PDF 状态 | Zotero |
+| 年份 | 文献笔记（Obsidian） | 期刊 / 来源 | DOI | 状态 / 插图 | Zotero |
 | :---: | :--- | :--- | :--- | :---: | :---: |
-| 2009 | [[@vanderheiden2009Understanding\|Understanding the Warburg effect: the metabolic requirements of cell proliferation]] | Science (New York, N.Y.) | [10.1126/science.1160809](https://doi.org/10.1126/science.1160809) | ⏳ 暂缺 | [打开](zotero://select/library/items/FJVTKPXM) |
-| 2016 | [[@deberardinis2016Fundamentals\|Fundamentals of cancer metabolism]] | Science Advances | [10.1126/sciadv.1600200](https://doi.org/10.1126/sciadv.1600200) | ✅ 已附 PDF | [打开](zotero://select/library/items/YE8ZDSS5) |
-| 2016 | [[@pavlova2016Emerging\|The Emerging Hallmarks of Cancer Metabolism]] | Cell Metabolism | [10.1016/j.cmet.2015.12.006](https://doi.org/10.1016/j.cmet.2015.12.006) | ✅ 已附 PDF | [打开](zotero://select/library/items/Y5L5MHRC) |
-| 2020 | [[@faubert2020Metabolic\|Metabolic reprogramming and cancer progression]] | Science (New York, N.Y.) | [10.1126/science.aaw5473](https://doi.org/10.1126/science.aaw5473) | ⏳ 暂缺 | [打开](zotero://select/library/items/JVRTICS8) |
-| 2021 | [[@martinez-reyes2021Cancer\|Cancer metabolism: looking forward]] | Nature Reviews. Cancer | [10.1038/s41568-021-00378-6](https://doi.org/10.1038/s41568-021-00378-6) | ✅ 已附 PDF | [打开](zotero://select/library/items/Y5V3U2NW) |
-| 2022 | [[@pavlova2022Hallmarks\|The hallmarks of cancer metabolism: Still emerging]] | Cell Metabolism | [10.1016/j.cmet.2022.01.007](https://doi.org/10.1016/j.cmet.2022.01.007) | ✅ 已附 PDF | [打开](zotero://select/library/items/LFKZSYKQ) |
-| 2024 | [[@fendt2024100\|100 years of the Warburg effect: A cancer metabolism endeavor]] | Cell | [10.1016/j.cell.2024.06.026](https://doi.org/10.1016/j.cell.2024.06.026) | ✅ 已附 PDF | [打开](zotero://select/library/items/4ULMIM84) |
+| 2009 | [[@vanderheiden2009Understanding\|Understanding the Warburg effect: the metabolic requirements of cell proliferation]] | Science | [10.1126/science.1160809](https://doi.org/10.1126/science.1160809) | ⏳ 暂缺 PDF（保持条目） | [打开](zotero://select/library/items/FJVTKPXM) |
+| 2016 | [[@pavlova2016Emerging\|The Emerging Hallmarks of Cancer Metabolism]] | Cell Metabolism | [10.1016/j.cmet.2015.12.006](https://doi.org/10.1016/j.cmet.2015.12.006) | ✅ 精读完成（7 图） | [打开](zotero://select/library/items/Y5L5MHRC) |
+| 2016 | [[@deberardinis2016Fundamentals\|Fundamentals of cancer metabolism]] | Science Advances | [10.1126/sciadv.1600200](https://doi.org/10.1126/sciadv.1600200) | ✅ 精读完成（5 图） | [打开](zotero://select/library/items/YE8ZDSS5) |
+| 2020 | [[@faubert2020Metabolic\|Metabolic reprogramming and cancer progression]] | Science | [10.1126/science.aaw5473](https://doi.org/10.1126/science.aaw5473) | ⏳ 暂缺 PDF（保持条目） | [打开](zotero://select/library/items/JVRTICS8) |
+| 2021 | [[@martinez-reyes2021Cancer\|Cancer metabolism: looking forward]] | Nature Reviews. Cancer | [10.1038/s41568-021-00378-6](https://doi.org/10.1038/s41568-021-00378-6) | ✅ 精读完成（6 图） | [打开](zotero://select/library/items/Y5V3U2NW) |
+| 2022 | [[@pavlova2022Hallmarks\|The hallmarks of cancer metabolism: Still emerging]] | Cell Metabolism | [10.1016/j.cmet.2022.01.007](https://doi.org/10.1016/j.cmet.2022.01.007) | ✅ 精读完成（PMC XML 补全 · 10 图注） | [打开](zotero://select/library/items/LFKZSYKQ) |
+| 2024 | [[@fendt2024100\|100 years of the Warburg effect: A cancer metabolism endeavor]] | Cell | [10.1016/j.cell.2024.06.026](https://doi.org/10.1016/j.cell.2024.06.026) | ✅ 精读完成（1 图） | [打开](zotero://select/library/items/4ULMIM84) |
+
+> [!tip] 专题一核心认知演进脉络
+> **1) 2016 双峰立柱**：[[@pavlova2016Emerging]] 确立三层“六大新兴标志”（摄取-拾荒-碳氮分配-表观-TME），[[@deberardinis2016Fundamentals]] 统一“能量-生物合成-ROS窗口”并在人类肺癌示踪中以**双独立旋钮**打破糖酵解与 OXPHOS 互斥教条；
+> **2) 2021–2022 活体与系统扩编**：[[@martinez-reyes2021Cancer]] 引入线粒体泛醇氧化（Complex III/天冬氨酸限速）、核兼职酶 `FBP1/2`、非突变 `L-2HG` 与铁死亡四重护盾；[[@pavlova2022Hallmarks]] 扩容至**十大标志**（新增电子受体 `MCART1/DHODH-CoQ`、`NADK1/2`、`m6A`/`tRNA-Gln` 感知及宿主恶病质/昼夜节律经济）；
+> **3) 2024 百年冷峻复盘**：[[@fendt2024100]] 驳斥“一刀切阻断糖酵解”幻象，明晰 **`SLC6A8 (RGX-202)` / `CD36 (ONA-046)` / `mIDH` / 精准饮食联合疗法** 的现实转化道路。
 
 ## 二、核心代谢通路重构：营养摄取、氨基酸、脂质与核苷酸（7 篇）
 
