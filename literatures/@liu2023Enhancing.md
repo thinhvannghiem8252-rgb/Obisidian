@@ -2,6 +2,13 @@
 title: "Enhancing alphafold-multimer-based protein complex structure prediction with MULTICOM in CASP15"
 tags:
   - Literature/ProteinDesign
+  - 文献笔记
+  - 从头蛋白设计
+  - 结构预测
+  - AlphaFold-Multimer
+  - MULTICOM
+  - Foldseek
+  - CASP15
 authors:
   - "Jian Liu"
   - "Zhiye Guo"
@@ -12,9 +19,14 @@ authors:
   - "Jianlin Cheng"
 journal: "Communications Biology"
 year: 2023
+published: "2023"
 doi: "10.1038/s42003-023-05525-3"
-status: 已附PDF-待精读
-related: []
+status: "精读完成"
+related:
+  - "[[@jumper2021Highly]]"
+  - "[[@baek2021Accurate]]"
+  - "[[@mirdita2022ColabFold]]"
+  - "[[@abramson2024Accurate]]"
 collections:
   - "从头蛋白设计/3. 结构预测、共折叠与干实验过滤体系"
 citekey: liu2023Enhancing
@@ -22,25 +34,166 @@ zotero-key: 77FVMIRE
 zotero_uri: zotero://select/library/items/77FVMIRE
 ---
 
-# Enhancing alphafold-multimer-based protein complex structure prediction with MULTICOM in CASP15
+# Enhancing alphafold-multimer-based protein complex structure prediction with MULTICOM in CASP15 — 利用多源对齐、Foldseek 结构检索与混合 QA 增强 AlphaFold-Multimer 复合物结构预测 (`MULTICOM`)
 
 > [!info] 文献定位与直达链接
 > - **Zotero 条目**：[在 Zotero 中打开](zotero://select/library/items/77FVMIRE)
 > - **PDF 附件**：[s42003-023-05525-3.pdf](file:///C:/Users/yang/Zotero/storage/2TSWARSJ/s42003-023-05525-3.pdf)
-> - **Citekey**：`@liu2023Enhancing`
+> - **核心元数据**：*Communications Biology* 6, 1140 (2023; Accepted 2023-10-30) · DOI: `10.1038/s42003-023-05525-3` · 开源系统：[MULTICOM3](https://github.com/BioinfoMachineLearning/MULTICOM3)
+> - **主题坐标**：`3. 结构预测、共折叠与干实验过滤体系`（AlphaFold-Multimer 工程增强 × 13 类配对 MSA 采样采样采样 × `Foldseek` 跨链结构同源检索 `FSAMG`/`FSAMR` × 纳米抗体去配对机制洞察）
 
-## 1. 核心结论（TL;DR）
-- **摘要（Abstract）**：Abstract To enhance the AlphaFold-Multimer-based protein complex structure prediction, we developed a quaternary structure prediction system (MULTICOM) to improve the input fed to AlphaFold-Multimer and evaluate and refine its outputs. MULTICOM samples diverse multiple sequence alignments (MSAs) and templates for AlphaFold-Multimer to generate structural predictions by using both traditional sequence alignments and Foldseek-based structure alignments, ranks structural predictions through multiple complementary metrics, and refines the structural predictions via a Foldseek structure alignment-based refinement method. The MULTICOM system with different implementations was blindly tested in the assembly structure prediction in the 15 th Critical Assessment of Techniques for Protein Structure Prediction (CASP15) in 2022 as both server and human predictors. MULTICOM_qa ranked 3 rd among 26 CASP15 server predictors and MULTICOM_human ranked 7 th among 87 CASP15 server and human predictors. The average TM-score of the first predictions submitted by MULTICOM_qa for CASP15 assembly targets is ~0.76, 5.3% higher than ~0.72 of the standard AlphaFold-Multimer. The average TM-score of the best of top 5 predictions submitted by MULTICOM_qa is ~0.80, about 8% higher than ~0.74 of the standard AlphaFold-Multimer. Moreover, the Foldseek Structure Alignment-based Multimer structure Generation (FSAMG) method outperforms the widely used sequence alignment-based multimer structure generation.
+---
 
-## 2. 方法与关键数据
-- **研究对象 / 模型**：
-- **核心方法**：
-- **关键数据与结果**：
+# 一、核心结论与时代意义（TL;DR）
 
-## 3. 个人思考 / 关联项目
-- 
+## 一句话核心贡献
 
-## 4. PDF 高亮批注同步区
+**本文系统拆解了标准 AlphaFold-Multimer 在蛋白复合体（四级结构）预测中表现仍远落后于单链 AlphaFold2 的四大工程瓶颈，并通过整合“多来源异质 MSA/模板组合采样”、“基于 `Foldseek` 三维结构比对增广复合物对齐生成与精修（`FSAMG` / `FSAMR`）”以及“置信度与成对结构共识协同质量排序（`CoPSS`）”打造出模块化增强系统 `MULTICOM`，在 2022 年 CASP15 全球盲测全部 41 个复合体靶标中斩获辉煌战绩：**自动服务器 **`MULTICOM_qa`** 位列全赛区 `26` 个服务器组 **第 `3` 名**（Top-1 平均 `TM-score = 0.7565`，较标准基准 `NBIS-AF2-multimer` 的 `0.7186` 净提 **`+5.3%`**；Best-of-5 均值达 **`0.7963`**，显著高于基准 `0.7375` 近 **`+8.0%`**, `p = 0.026`），人类协作组 **`MULTICOM_human`** 位居全部 `87` 组总榜 **第 `7` 名**。更核心的科学发现是：作者不仅用 100 个严格新 PDB 异源二/多聚体实验铁证**“多源不同 MSA 组合的深度多样性采样（`325` 模型池）远胜于在默认 MSA 上死磕 325 次随机种子（仅增益 `0.0004`）”**，还通过 **`FSAMG`** 在无共进化纳米抗体与复杂三聚体靶标（如 `H1140`、`H1144`、`T1173o`）上实现了高达 `+0.196` 至 `+0.483` 的 `TM-score` 飞跃，并清晰揭示了“纳米抗体不可盲目配对 MSA”以及“超大尺寸多聚体（>4,000 aa）受限于子复合物组合爆炸”的关键规律。
+
+## 四大核心指标与机制突破速览
+
+| 维度 | 传统默认 AlphaFold-Multimer 短板 | `MULTICOM` 系统关键增强策略 | CASP15 / 后验实验实证指标 |
+| :--- | :--- | :--- | :--- |
+| **1. 多源对齐与采样多样性** | 依赖单一默认物种配对 MSA；即便将默认预测次数从 `25` 狂拉到 `325`，提升几乎停滞 | 并行调动 **`HHblits`/`JackHMMER`/`MMseqs2`/`DeepMSA`** 与四大 PPI 线索源（物种、UniProt 邻近 `<10`、`STRING >0.5`、同 PDB）构建多达 **`13` 类异源 `MSApaired`** + `5` 类模板（组合 `19/29` 组产 `~95–145` 构象） | 100 个后 CASP15 异聚体上：13 种 MSA 池（`325` 构象）Top-1 达 **`0.8045`** / Best-5 **`0.8317`**；反观默认单 MSA 从 25 增至 325 仅分别微涨 `0.0004` / `0.0006` |
+| **2. `Foldseek` 结构驱动复合物生成与精修 (`FSAMG`/`FSAMR`)** | 远缘或非共进化复合体（如纳米抗体–抗原）在序列水平几乎找不到有效的同源复合物配对对齐 | 先预测单体 3D 结构，用 **`Foldseek`**（`E<=0.001`, `TM>=0.3`）扫 **`pdb_complex` 与 `AlphaFoldDB v1`** 把同源复合物三维对位“转译”回序列对齐与模板（`FSAMG` & 多轮迭代 `FSAMR`） | `26` 个靶标 Best-5 达 **`0.81`** vs 基准 `0.79`；**`T1173o`** (`0.973 vs 0.490`)、**`H1140`** (`0.818 vs 0.622`)、**`H1144`** (`0.890 vs 0.683`)、`H1111` (`0.940 vs 0.08`)；`FSAMR` +0.2 置信度门控助益 `T1187o` (`0.899 vs 0.689`) |
+| **3. 互补混合打分排名 (`CoPSS`)** | 单一置信度得分在双向构象/虚假聚集上有时误判；纯相似性共识（`PSS`）则会埋没稀有最优构象 | 并行比对 **`Confidence`（AF-Multimer 自评）**、**`PSS`（MM-align 全池成对均值相似性）**与两者平均 **`CoPSS`** | Server 池上 **`CoPSS`** 斩获最低 TM 损失 (`0.0842`) 与最高 TM/DockQ 相关性 (`0.3898` / `0.4073`)；Human 池 DockQ 相关性登顶 **`0.4590`** |
+| **4. 纳米抗体配对反效果 & 超大组装拆解洞察** | 纳米抗体–抗原界面无天然跨物种共进化；`80 GB A100` 无法直接吞入 4,000–8,000 残基超大复合物 | 实验证实纳米抗体关闭跨链配对（仅留极少/0 配对）反大幅提准；超大型目标分解出关键桥接亚基交由 **`MODELLER`** 同源对齐串联 | 解出 `H1111 (A9B9C9)` **`TM=0.940`**、`H1135 (A9B3)` `0.732`；同时精准定位 `H1114`（遗漏核心连接模块 `A4`）与 `T1176o` 组合歧义极限 |
+
+---
+
+# 二、系统七步工作流与核心模块解析（Fig. 7 深度拆解）
+
+![Fig. 7 MULTICOM复合物结构预测七步模块化工作流总图](../attachments/Zotero/liu2023Enhancing/Fig7_MULTICOM_System_Workflow.png)
+
+从 `Multimer target` 输入开始，`MULTICOM` 系统构建了严密的七步双路径流水线（如 Fig. 7 与 Methods 所示）：
+
+1. **Step 1：单体亚基独立结构预测与多维特征抽提（虚线蓝框）**：
+   - 基于内部单体版 `AlphaFold v2.2.0`，调动 **`HHblits`、`JackHMMER`、`MMseqs2` 及自研 `DeepMSA`** 横扫 8 大序列库（`UniClust30_2018_08`、`UniRef30_2021_02`、`UniRef90`、`UniProt`、`IMG`、`BFD`、`Metaclust`、`MGnify clusters`），为每一条独立亚基同时产出一批**多样化单体 MSA**、**单体模板**以及**初步单体三维结构模型**。
+2. **Step 2 & Step 3：异质性 `MSApaired` 配对拼接与 `5` 类模板拼装**：
+   - **四重物理与演化线索融合生成 `13` 种异源 `MSApaired`（Table S4）**：① 同物种分类标识符匹配（`OX / OS / Tax` 顺序匹配）；② **UniProt 登录号邻近距离 `<10`（近似同操纵子共定位，承袭 [[@baek2021Accurate]] 策略）**；③ **`STRING v11.0` 蛋白互作得分 `>0.5`**；④ **同属于一个已知 `PDB` 复合物条目**。所有异源复合物同时保留标准的 `MSAunpaired` 稳定各单链内部折叠；而同源多聚体仅水平拼贴生成 7 套 `MSApaired`。
+   - **多模板来源并集**：搜索 `pdb_seqres`、`pdb70`、自研仅含去冗余单体的 `pdb_sort90`、**自研仅收录真实生物组装体（Biological assemblies）的 `pdb_complex`** 以及**直接拿 Step 1 预测的单体三维结构当第 5 类模板**（但作者特别警告：**直接使用预测单体当作模板会显著虚高 `AlphaFold-Multimer` 自打分 `Confidence`**，应谨慎加权！）。
+3. **Step 4：扩采样定制版 `AlphaFold-Multimer` 构象池构建**：
+   - 将 `num_ensemble_eval` 从默认值 `1` 提升至 `3`，将 `num_recycle` 从 `3` 提升至 **`5`**；针对每套输入 MSA+模板组合（同源多聚体最多 `19` 组，异源最多 `29` 组）生成 10 个预测取 Top-5 入池，由此建立一个涵盖不同进化采样侧重点的 **`95` 至 `145` 个异质构象池**（Human 阶段更扩大到 `40–315` 个）。
+4. **Step 5 & Step 7：`Foldseek` 结构同源桥接与迭代精修（`FSAMG` / `FSAMR`）**：
+   - **`FSAMG` 生成路径**：将 Step 1 预测好的单体 3D 模型作为 Query，用高速蛋白三维结构检索工具 **`Foldseek`**（阈值 $E\text{-value} \le 0.001$ 或 $\text{TM-score} \ge 0.3$）比对 `pdb_complex` 和 `AlphaFoldDB v1`。一旦两个单体命中的三维远缘模板源自**同一套 PDB 复合物的不同链**，或者来自**同一条长链 AlphaFoldDB 模型上的两个不重叠结构域**，立即将这种三维同源对齐**直接“转译”成 `MSApaired` 序列配对及对应单体模板**，重新送入 AF-Multimer 产生 10–25 个全新结构候选。
+   - **`FSAMR` 迭代精修路径**：针对排在前端的模型拆解为单体再经 `Foldseek` 二次寻找遗漏的结构深层对齐，把前 `50` 条最高分三维配对补回原 `MSApaired`，若精修后的构象得分有所上升则循环最多 **`5` 轮**。
+5. **Step 6：多维度互补质量评估筛选（`QA`: `Confidence` / `PSS` / `CoPSS`）**：
+   - 汇聚 Step 4（序列途径）与 Step 5（结构检索途径）生成的所有预测池，采用三重指标排序：原生 **`AlphaFold-Multimer Confidence`**、通过 **`MM-align` 计算单个模型与全池其他所有模型的成对平均结构相似度（Pairwise Structural Similarity Score, `PSS`）**，以及二者的算术均值 **`CoPSS`**。
+
+---
+
+# 三、全文献图表与核心数据表逐帧深度解析
+
+## CASP15 盲测与 QA 质量评估官方定榜指标（Table 1 & Table 2 实录）
+
+- **官方复合体混合排行指标（Table 1）**：CASP15 并非单一用 TM-score 排位，而是综合考量界面接触得分（`ICS`）、界面补丁得分（`IPS`）、全长全局叠加（`TM-score` via `US-align`）以及寡聚局部距离差异（`lDDToligo`），按四项 Z-score 均值计算（只累计正值 $>0.0$）。
+  - 在 **`26` 个服务器预测器** 中，**`MULTICOM_qa` 以 Sum Z = `18.3529` 排名第 `3`**（`41/41` 全靶标 Top-1 平均 `TM-score = 0.7565`，FM+FM/TBM 难靶组 `0.7281`），紧随 `Yang-Multimer`（24.6946，缺失 3 靶仅做 38 靶）与 `Manifold-E`（18.8589）；**`MULTICOM_deep` 以 `16.2869` 位列第 `5`** 且拿下全赛区 **`14` 个 TBM 靶标最高均分 `0.8459`**。而在评估 Best-of-5 潜力的排名中，二者更高居全服务器 **第 `2` 与 第 `3`**！同期标准参照 **`NBIS-AF2-multimer` 仅得 `12.271`（Top-1 `0.7186`、FM 组 `0.668`）**、基准 **`ColabFold` 仅得 `12.7694`（Top-1 `0.6339`）**。
+- **QA 排序指标失分率与相关性实证（Table 2，`31` 个完整链评估集）**：
+  - 在时间略紧、采样池偏小的 `server_prediction_dataset` 上，混合指标 **`CoPSS`** 在 `TM-score` 排序损失（`Loss = 0.0842` 最低）、相关性（`Corr = 0.3898` 最高）以及 `DockQ` 相关性（`Corr = 0.4073` 最高）上全线超越单一方法；但在界面对接误差损失（`DockQ Loss`：`0.1003` server / `0.0979` human）和更大规模 `human_prediction_dataset` Top-1 挑选上，**`Confidence`** 自打分保留了最佳界面敏感度（TM Loss `0.0505`），而 `CoPSS` 保持了全数据集最高的相关性校准度（TM `0.4078`、DockQ `0.4590`）。正文中例如 `T1179o` 一例，`PSS` 的排序损失仅 `0.03`，远胜 `Confidence` 的 `0.428`，清晰证明“Consensus 共识”与“神经网络内部置信度”存在深刻物理互补。
+
+## Fig. 1 & Fig. 2：`MULTICOM_qa` 性能全景对比与失利靶标诊断剖析
+
+![Fig. 1 MULTICOM_qa与顶尖对照在9个表现较差CASP15靶标上的Top1对比](../attachments/Zotero/liu2023Enhancing/Fig1_MULTICOM_qa_Underperformed.png)
+
+![Fig. 2 MULTICOM_qa与标准NBIS-AF2-multimer在41个CASP15复合体上的对比](../attachments/Zotero/liu2023Enhancing/Fig2_MULTICOM_qa_vs_NBIS_AF2M.png)
+
+- **Fig. 2a–b（`41` 个复合物整体制胜全景，Best-of-5 基准线检验）**：
+  - **a**：按照 Best-of-5 最优 `TM-score` 递增排序，`MULTICOM_qa` 在 **`31 / 41 (75.61%)`** 个靶标中产出高可用结构（`TM >= 0.7`）、并在 **`24 / 41 (58.54%)`** 个靶标取得原子级主链精准还原（`TM > 0.85`），全套平均 `0.7963`。左下角仅余 `5` 个不及格长尾靶标（`<0.5`）：超大跨膜/组装复合物 `T1176o (A8)`、`H1114 (A4B8C8)`、`T1115o (A16)`，以及几乎全赛区折戟的超短链变构双生对 `T1160o` / `T1161o`（长度仅 48 aa、仅差 5 个突变却受结晶条件诱导出截然不同的两态结构，且 AF-Multimer 对错误预测给出 `>0.8` 虚假自信）。
+  - **b**：散点绝大部分稳站对角线红线或明显跃居上方（`MULTICOM_qa` 均分 `0.7963` vs `NBIS-AF2-multimer` `0.7375`，`+8.0%`, `p = 0.026`），其中右上偏离红线的 **`9` 个大胜典型靶标**集中呈现于 Fig. 3，而仅在 **`H1157`** 一例略微落后于基准。
+- **Fig. 1（对标全球第 1/2 名 `Manifold-E` 与 `Yang-Multimer`：深度解剖 `9` 个落差靶标的四大病理）**：
+  - **病理 ① 采样没问题但 QA 选错冠军（`T1174o`, `T1179o`, `T1181o`, `H1144`）**：图展示 `MULTICOM_qa` 提交的 Top-1 分别仅 `0.448`、`0.75`、`0.669`、`0.681`，但其实预测池里已经算出了正确结构（例如 `H1144` 已有 `~0.89`），却因高频错误构象干扰了 QA 排名而屈居次席（对比在后续人工筛选和更好 Ranking 下即可追平或近追 `Manifold-E`/`Yang-Multimer` 的 `0.737–0.987`）。
+  - **病理 ② 超大复合物受限 `80 GB` 显存且子模块拼装漏掉“脊柱亚基”（`H1114 A4B8C8` `7,988 aa` & `H1137` `3,939 aa`）**：`H1114` 无法一口气吞下全链，系统拼出了 `AB2C2`（Top-1 仅 **`0.244`**）却遗漏了串联全四极对称花环的核心脊柱模块 **`A4`**；`H1137` 的六聚跨膜螺旋尾部出现了“弯曲（频繁假象）”与“笔直（准确真值）”两种构象，`PSS` 被出现频次更高的弯曲假象骗过，仅交出 `0.685`（直尾其实更好）。
+  - **病理 ③ 纳米抗体/抗体靶标跨链配对彻底反噬与候选匮乏（`H1141`, `H1144`, `H1129`）**：纳米抗体/抗体对抗原不存在跨越百万年的系统共进化，强行拉取 `MSApaired` 或未能关闭配对导致 `H1141` (`0.669 vs 0.96`) 与 `H1129` (`0.724 vs 0.964`) 大幅落后。
+  - **病理 ④ 多界面刚体组合歧义瓶颈（`T1176o A8`）**：由于两相同亚基存在 4 种以上局部对称互作面组合，CASP15 全球没有哪怕一支队伍拿过 `TM > 0.5`（`MULTICOM_qa` `0.196` vs `Manifold-E` `0.379`）。
+
+## Fig. 3 & Fig. 4：`9` 大绝对胜出实证病例与 MSA-模板多样性增益验证
+
+![Fig. 3 MULTICOM_qa大幅胜过NBIS-AF2-multimer的9个代表性靶标](../attachments/Zotero/liu2023Enhancing/Fig3_MULTICOM_qa_Top9_Cases.png)
+
+![Fig. 4 多源序列MSA与模板增强方案在31个靶标上的Best-of-5精度对比](../attachments/Zotero/liu2023Enhancing/Fig4_MULTICOM_vs_NBIS_BestOf5.png)
+
+- **Fig. 3（超越标准 AF-Multimer 超过 `0.05` 以上全部 `9` 个实景结构展示：图右对照图与精准分值）**：
+  - **`H1111 (A9B9C9)` 超大环状复合物**：`MULTICOM_qa` 借由拆分关键子复合体拼出完整华丽闭合巨环（**`TM-score = 0.9400`**），而直接裸跑崩溃的标准 `NBIS-AF2-multimer` 仅能给出局部纠缠碎片 **`ABC`（`TM = 0.08`）**！
+  - **`H1135 (A9B3)`**：同样攻克标准模型难以驾驭的十二亚基对称大分子架构（**`0.7320` vs `0.5240`**）。
+  - **`T1173o (A3)` 与 `T1187o (A2)`**：结构同源检索和丰富模板/MSA 直接将濒临失败的对折拓扑挽救为几乎满分的晶体级一致度——`T1173o` **`0.97` vs `0.49`**、`T1187o` **`0.977` vs `0.495`**！
+  - **`H1137`（`0.755` vs `0.592`）、`T1179o`（`0.876` vs `0.792`）、`T1181o`（`0.854` vs `0.79`）、`T1123o`（`0.897` vs `0.835`）与 `T1115o`（`0.377` vs `0.326`）** 均呈现明显的长螺旋/多亚基取向改进。
+- **Fig. 4（剥离 Foldseek 等后端后，纯考察“多样序列 MSA + 多样模板组合”在 `31` 个完整计算靶标上的纯净净收益）**：
+  - 将内部多源序列 MSA 与模板组件生成的构象池（取 Confidence 前 5）对比 `NBIS-AF2-multimer`，平均 Best-of-5 `TM-score` 净提升至 **`0.813` vs `0.789`**（其中更新数据库至 2022 年 4 月并放宽 `num_ensemble_eval=3` / `num_recycle=5` 各自先贡献了约 `+0.012` 到 `0.8013`，而 19/29 组多源组合进一步推动至 `0.813`）。结合后文在 `100` 个全新低同源 PDB 异聚体上进行的严格对照，清晰证实 **“换不同同源搜索源生成多样性特征，远胜过用单一同源输入强行跑 325 次采样”**。
+
+## Fig. 5 & Fig. 6：`Foldseek` 三维结构同源驱动 `FSAMG` 的跨越式表现
+
+![Fig. 5 Foldseek结构对齐生成方法FSAMG在26个CASP15复合物上的性能散点图](../attachments/Zotero/liu2023Enhancing/Fig5_Foldseek_Template_Comparison.png)
+
+![Fig. 6 FSAMG精准还原H1140、H1144、T1123o和T1173o的流程与三维叠合](../attachments/Zotero/liu2023Enhancing/Fig6_Foldseek_Good_Predictions.png)
+
+- **Fig. 5（`FSAMG` 对战 `NBIS-AF2-multimer` 于 `26` 个非超大复合物的正面交锋）**：总体 Best-of-5 均分 **`0.81` vs `0.79`**，绝大多数 TBM 点紧贴对角线，而自由建模区爆出多个一飞冲天的巨大正离群点：**`T1173o`、`H1140`、`H1144`、`T1123o`**；全盘唯一明显滑坡的只有抗体–抗原复合物 **`H1167`**（`0.529` vs `0.802`），原因极有启发——`FSAMG` 池中明明成功产生了接近 `0.8` 的好构象与 `~0.5` 的错构象双峰，不幸的是 AF-Multimer 置信度打分把 Top-5 全数错挑进了 `~0.5` 劣质集群。
+- **Fig. 6（从单体 a $\rightarrow$ `FSAMG` 装配 b $\rightarrow$ 天青色预测与金黄真值叠加 c 的四大教科书级示范）**：
+  - **纳米抗体 `H1140 (A1B1)` (`TM = 0.81754` vs 基准 `0.622` / 纯序列变体 `0.626`) & `H1144 (A1B1)` (`TM = 0.88978` vs `0.683`)**：极其反常且颠覆认知的一幕！即使 `Foldseek` 在整个 PDB 中**没有找出哪怕一条跨两链的配对结构对齐（`MSApaired = 0` 或仅有 2 条弱对配）**，仅凭借结构比对补强单链各自的 `MSAunpaired` 与单体模板、同时**刻意避免像常规序列版本那样强拉 ~1,000 条虚假强配对的 `MSApaired`**，竟直接释放出 AF-Multimer 凭界面物理互补寻找纳米抗体结合表位的潜能，一举暴涨 `+0.20` 分！
+  - **同源二聚 `T1123o (A2)`（`TM = 0.893` vs `0.825`）**：原始 `MSApaired` 只有薄弱的 26 条，`FSAMG` 不仅挖掘补入了 `10` 条三维结构同源配对还找出了 4 套结构模板（`5W1NA`, `5KOUA`, `5W1ND`, `5KOVA`），推动 Top-5 全员冲高 `0.873–0.893`。
+  - **同源三聚 `T1173o (A3)`（`TM = 0.97304` vs `0.490`）**：此处原始配对序列其实早就破了 AF-Multimer 上限 `2048` 条，纯靠序列堆量照样坍塌至 `0.490`；但 `FSAMG` 锐利抓出了两个同源三聚体蛋白模板 **`4UW7`（链 A/B/C）与 `5AQ5`（链 B）** 的关键折叠锚点，直接促成 `60%` 生成构象冲上 **`>0.95` 原子极境**！
+
+---
+
+# 四、方法论优势、局限性与跨代演进定位
+
+## 核心优势
+
+1. **揭示并验证了复合物 MSA 工程的两大黄金律**：
+   - **规律 1（源多样性 > 种子数堆砌）**：同一单一 MSA 狂跑 `325` 次几乎原地踏步（`+0.0004`），只有同时更换搜索算法与生物关联数据库才能打破 AF-Multimer 陷入单一局部能量极小值的诅咒；
+   - **规律 2（非共进化体系警惕“伪配对毒化”）**：通过 `H1140` / `H1144` 与传统序列版本对比，无可辩驳地证实**对抗体–抗原、纳米抗体及人工从头设计蛋白接口强行匹配跨链演化对齐不仅无效，而且会用伪进化噪音毒害真实物理界面折叠**。
+2. **用 `Foldseek` 填补“高分异序列仍具保守折叠几何”的结构暗区**：在序列相似性已低于可检出阈值（Twilight Zone）的远缘复合体（`T1173o`, `T1123o`）中，通过 3D 模型反搜结构同源并将空间拓扑转译成序列约束，为蛋白复合物建模开辟了跨模态正反馈环路。
+3. **直面大模型盲区：`Neff_multimer` 弱相关度定量分析**：文中通过计算长度加权多亚基深度的均值公式：
+   $$\text{Neff}_{\text{multimer}} = \sum_{i=1}^n \frac{L_i}{L}\,\text{Neff}(\text{MSA}_i)$$
+   发现多聚体预测精度与总深度相关系数竟低至 **`r = 0.240`**（对比 CASP15 单体高达 `0.777`），揭示单链深浅并不能决定复合物成败，真正扼喉的是跨链界面信息纯度及 QA 挑选精度。
+
+## 局限性与瓶颈
+
+1. **QA 排序“最后一公里”仍明显失分（`H1167`、`T1174o`、`T1181o`、`MULTICOM_qa vs Best-of-5` 落差）**：系统已经能算出来优异结构（Best-of-5 达 `0.7963`），但 Top-1 均值拉低到 `0.7565`（落差高达 `0.04`）；无论 `Confidence` 还是基于大集群众数的 `PSS`（在 `H1137` 直弯尾构象上错选高丰度劣构象）都无法确保稳稳选对少见的正确态。
+2. **超大复合物（>4,000 aa）受制于单机显存与拼装启发式脆弱性**：面对如 `A4B8C8 (7,988 aa)` 或 `A8` 多界面环体等超大分子机器，仍高度依赖人工先验挑选核心组装“脊柱子复合物（如 `H1114 A4`）”及后续 `MODELLER` 模板硬拼，距离全自动端到端建模仍有显著工程断层。
+3. **计算耗时巨大且尚未跨出纯蛋白框架**：每靶标跑 `19–29` 组甚至人工多达 `315` 次 `AF-Multimer` 外加多次 `FSAMR` 精修需要密集 A100 节点计算数小时到一天以上，极不适合作大批量（万级筛选）设计过滤；且所有模块均局限于多肽链交互，无法涵盖小分子配体、金属或核酸等辅因子共折叠（直至 [[@abramson2024Accurate]] 与 [[@krishna2024Generalized]] 出现）。
+
+## 跨代演进定位
+
+| 文献 | 年份 | 范式定位 | 与 `MULTICOM (2023)` 的承接演化 |
+| :--- | :---: | :--- | :--- |
+| [[@jumper2021Highly]] | 2021 | 现代端到端预测基座 (`AlphaFold2`) | 提供 `Evoformer + IPA` 与可信度校准机制，本文基于其延伸款 `AlphaFold-Multimer v2.2` 构建 |
+| [[@mirdita2022ColabFold]] | 2022 | 高通量极速工程前线 (`ColabFold`) | 追求“快与够用”（`48 h` 扫完整个细菌蛋白组），而本文立足极限难度盲测，反其道以“全数据库穷举+结构检索+多指标重排”追求最高上限 |
+| **`liu2023Enhancing`**（本篇） | **2023** | **后 AF-Multimer 时代工程增强天花板总结** | 深刻证明仅凭调优“特征工程 + 多元 MSA + `Foldseek` 跨模检索 + 共识 QA”就能把纯序列模型推高近 `8%`，并精确暴露非共进化抗体与组合大复合物死角 |
+| [[@abramson2024Accurate]] | 2024 | 新一代通用扩散体系 (`AlphaFold3`) | 用全新 `Pairformer` 淡化复杂手工 MSA 工程依赖，并以扩散采样生境直接显著大幅跃升了本文受挫的**抗体–抗原**复合物及全分子复合体系性能（甚至还探讨了多样随机种子与扩散对抗体多峰采样的关键） |
+
+---
+
+# 五、核心术语表与自测思考题
+
+## 核心专业术语表（Glossary）
+
+- **`FSAMG` & `FSAMR`（`Foldseek` Structure Alignment-based Multimer Generation / Refinement）**：利用高速 3D 结构检索算法 `Foldseek` 对预测出的单体三维骨架搜索 PDB 复合体与 AlphaFoldDB 结构库，将三维结构远缘比对转译为 `MSApaired` 序列配对及单体模板再喂回 `AF-Multimer` 生成（Generation）与多轮追加精修（Refinement）的闭环策略。
+- **`PSS`（Average Pairwise Structural Similarity Score）与 `CoPSS`**：通过 `MM-align` 计算某预测模型与同一靶标构象池内所有其余模型之间的平均三维叠加相似度（反映聚类共识度），用于独立或与 AF2 自评分结合（`CoPSS` = 二者均值）消除模型过拟合离群误判。
+- **`MSApaired` vs `MSAunpaired`**：复合物模型中两类互补输入——前者严格要求来自同物种/同操纵子或同复合物的两条肽链序对齐成同一行以提供跨链界面共进化压力信号，后者各自独立填补另一链为空缺符号用于支撑单链各自内部结构域的局部折叠保真度。
+- **CASP15 官方综合打分指标**：结合界面局部接触精准率 **`ICS`**、界面区域补丁重叠度 **`IPS`**、全局长链拓扑 **`TM-score`（`US-align`）** 及四级组装局部距离误差 **`lDDToligo`** 等四项 Z-score 求平均的盲测评估准则。
+
+## 自我检验与思考题（Active Recall Q&A）
+
+> [!question] Q1：论文做了一项非常犀利的对照实验（Page 6–7 & Fig. S2）：如果直接拿默认的 `AlphaFold-Multimer` 把每条蛋白的随机采样种子扩充 `13` 倍（从 `25` 涨到 `325` 个结构），和用 `MULTICOM` 收集 `13` 种不同来源配对 `MSApaired` 凑齐 `325` 个结构比，结局如何？这对我们设计算力分配有什么启示？
+> [!success]- 点击查看解析
+> 实验结果极具震撼力：把单一默认输入从 `25` 扩到 `325` 次抽样，`Top-1` 平均 TM-score 仅微升 **`0.0004`**、Best-of-5 仅微升 **`0.0006`**——几乎全打水漂；而把同样的 `325` 次预算平均摊派进由物种/STRING/UniProt/PDB 及多种搜索工具构筑的 **`13` 类异质性 `MSApaired` 池** 后，不仅 `Top-1` 突破 **`0.8045`**、Best-of-5 跨至 **`0.8317`**，而且原本单独看这 13 套里没有任何一套单打独斗胜过默认设置！启示在于：**深度神经网络的初始特征流形强烈锚定了搜索盆地，单一输入的随机种子只在极狭隘盆底扰动；只有切换特征来源（多样化 MSA、异质模板与 3D `Foldseek` 结构检索）才能把模型推入全新的构象盆地。**
+
+> [!question] Q2：纳米抗体/抗原复合体 `H1140` 与 `H1144` 在这篇研究里堪称“逆向教学案例”——为什么把大量经过严格序列配对的 `MSApaired` 输给 AlphaFold-Multimer 反而把预测精度搞砸，而 `FSAMG` 只配了极少甚至零条跨链配对却一跃涨破 `0.818–0.890`？
+> [!success]- 点击查看解析
+> 正常细菌同源酶与受体–配体经历亿万年共进化，当受体界面某一氨基酸突变时伴侣对应界面往往代偿突变（`MSApaired` 正是提取这种互作协变信号）。然而**抗体和纳米抗体是脊椎动物体细胞高频超突变现造、针对外来新抗原的瞬时免疫武器，二者在物种进化树上根本不存在“协同共进化”！** 当序列管道硬按同物种或同属前缀去死拼出 ~1,000 行 `MSApaired` 时，实际上把不同免疫球蛋白重链与其他无关物种蛋白伪随机配在一起塞进了网络，制造出了强烈的虚假共进化假接触噪声（把界面拉偏到无关区域）；反观 `FSAMG` 舍弃了虚假跨链配对、专注于用精确 3D 模板还原各自分子准确的单体立体表面和 CDR 环，逼迫 `AlphaFold-Multimer` 老老实实利用内部物理亲和力与立体形状互补去对接界面，反而迎来了接近 `0.90` 的绝地逆转。
+
+> [!question] Q3：仔细比较 `Confidence`（AF 自打分）和 `PSS`（同池聚类共识分）两种 QA 策略在 `H1137` 与 `T1179o` 等案例中的失手与互补原因。实际做大蛋白组装挑选时，怎样规避二者的各自盲区？
+> [!success]- 点击查看解析
+> **`PSS` 本质上是“多数决共识投票”**：一旦在采样中（尤其复杂构象或局部亚基组装缺陷下）某种错误塌缩构象出现概率更高——如 **`H1137`** 跨越 3,939 aa 的六链环形通道大多数采样倾向折成假“弯曲尾”，只有少数采样折成准确“直尾”——`PSS` 就会盲目吹捧数量占优的错误集群；反之 **`Confidence` 是“物理能量自信度直觉”**：它敏锐知道 **`H1137` 直尾** 更稳更自洽、知道 **结构精修 `FSAMR` 后模型在 `T1153o` 上其实被改烂了（置信度从 `0.9` 暴跌到 `0.48`）**，但在 `T1179o` 这类存在多态诱导陷阱的目标上也会给出虚假自信（损失达 `0.428` vs `PSS` `0.03`）。最佳实践就是文章提出的双重保险：**以协同 `CoPSS`（置信度 + 共识度）综合初筛，同时给一切后处理精修加上严厉的 Confidence 差值门控（如本文验证至少高于初始 `0.2` 方采纳），切忌完全抛弃物理置信度唯聚类频率论。**
+
+> [!question] Q4：在评估蛋白复合物组装难易度时，为什么单体结构预测里相关性高达 `r = 0.777` 的序列有效深度指标 `Neff`，换成长度加权的 `Neff_multimer` 后相关性却陡降到了 `r = 0.240`？
+> [!success]- 点击查看解析
+> `Neff_multimer` 只做了“各条链自身 MSA 深度按长度的加权平均”。但在复合物问题里，决定整个四级构象精准与否的往往不是链 A 自身折得有多稳、或者链 B 自身深度多深，而是**两条链交界处到底有多强、多纯、无冲突的跨链对接锚点（Inter-chain contact coupling & exact paired stoichiometry）**！此外如 `H1114 (A4B8C8)` 与 `T1176o (A8)`，即便单链深度早已饱得发紫，只要亚基之间存在多个近简并相互作用面、对称性组装歧义，或者因为 GPU 显存局限导致拆分亚基模块拼装漏掉“核心桥梁（如 `A4`）”，最终全局 `TM-score` 仍旧全线崩盘——`Neff_multimer` 对此完全失明。
+
+---
+
+## Zotero 原始标注与笔记同步
+
 ```zotquery
 views:
   - type: annotations
