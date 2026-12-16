@@ -1,0 +1,28 @@
+{
+  "__VERSION__": 11,
+  "citation.open-as-links": true,
+  "zotero.library-scope": {
+    "mode": "selected",
+    "libraries": [
+      {
+        "type": "personal"
+      }
+    ]
+  },
+  "note.default-profile": {
+    "bindings": {
+      "note.literature-folder": "literatures",
+      "citation.references-style": null,
+      "note.import-folder": "zotero_notes",
+      "note.import-colored-highlights": true,
+      "note.import-annotations-as-template": true
+    }
+  },
+  "release.previous-version": "2.2.4",
+  "release.migration-pending": false,
+  "note.template-conversion-pending": false,
+  "server.live-update": true,
+  "server.enabled": true,
+  "welcome.dismissed": false,
+  "welcome.requested": true
+}
