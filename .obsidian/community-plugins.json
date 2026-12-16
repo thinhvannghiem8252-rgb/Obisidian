@@ -12,10 +12,10 @@
   "easy-typing-obsidian",
   "editing-toolbar",
   "obsidian-excalidraw-plugin",
-  "obsidian-image-auto-upload-plugin",
   "image-converter",
   "table-editor-obsidian",
   "obsidian-auto-link-title",
   "calendar",
-  "dataview"
+  "dataview",
+  "obsidian-git"
 ]

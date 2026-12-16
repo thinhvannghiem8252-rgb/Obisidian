@@ -122,14 +122,14 @@ flowchart TD
 > [!tip] 原理插图导读（图 4：现代真核生命之树 eToL 超群全景）
 > 图 4 以 LECA 为中心辐射展开了 Burki et al. (2020) 的真核共识框架：动物与真菌仅占据 **Amorphea** 中的一隅（Opisthokonta）；传统“色藻界（Chromalveolata）”已解体并重组为 **TSAR**、**Haptista** 与 **Cryptista**；而传统“古虫界（Excavata）”则被拆分为 **Discoba**、**Metamonada** 等独立分支，同时新增 **CRuMs**、**Hemimastigophora** 与捕食性新门 **Provora** 等深层谱系。
 
-| 真核超群 / 谱系 | 核心包含类群 | 生态与细胞生物学特征 | 演化地位与最新共识 |
-| :--- | :--- | :--- | :--- |
-| **TSAR** | Telonemia + **SAR**（不等鞭毛类 Stramenopiles、囊泡虫 Alveolata、有孔虫界 Rhizaria） | 包含硅藻、褐藻、纤毛虫、疟原虫（顶复门）、甲藻、放射虫；SAR 估计涵盖多达**半数真核物种** | ⭐ 目前支持度最高的真核超群之一；多次发生红藻来源的次级质体内共生 |
-| **Amorphea** | **后鞭毛生物（Opisthokonta：动物、真菌、领鞭毛虫）** + 变形虫门（Amoebozoa）+ Obazoa | 多具单鞭毛或伪足运动形态；人类与所有多细胞动物均归属于此 | 高度稳健单系群，与 CRuMs、Malawimonadida 等共同组成更宏大的 **Opimoda** 巨群假说 |
-| **Archaeplastida**（原始质体生物） | 陆生植物与绿藻（Chloroplastida）、红藻（Rhodophyta，含非光合姐妹群 *Rhodelphis*）、灰藻（Glaucophyta） | ⭐ 源自约 15 亿年前一次**蓝细菌初级内共生**事件，获得原生叶绿体 | 多数系统发育分析支持 Cryptista 与其存在紧密亲缘关系 |
-| **Discoba & Metamonada**（原 Excavata 拆分） | 眼虫、锥虫（Discoba）；贾第虫、毛滴虫（Metamonada） | 许多成员具腹面摄食沟；Metamonada 多为厌氧寄生虫，线粒体退化为氢酶体或纺锤剩体 | 传统 Excavata 的单系性已瓦解，其摄食沟特征可能是 LECA 的祖先共征 |
-| **Haptista & Cryptista** | 定鞭金藻 / 颗石藻、中阳虫（Haptista）；隐藻（Cryptista） | 海洋初级生产力重要贡献者，部分保留次级内共生核形体（nucleomorph） | 过去归于 Chromalveolata，现证实分别与 TSAR 或 Archaeplastida 近缘 |
-| **CRuMs / Hemimastigophora / Provora** | Collodictyonidae、Rigifilida、Mantamonas（CRuMs）；半鞭毛虫；捕食性微真核 Provora | 自由生活异养原生生物，多为近年通过单细胞转录组与环境宏基因组新发现 | 代表真核深层树根附近的关键“孤儿分支”，是锁定 eToL 树根位置的决定性拼图 |
+| 真核超群 / 谱系                               | 核心包含类群                                                                      | 生态与细胞生物学特征                                       | 演化地位与最新共识                                                 |
+| :-------------------------------------- | :-------------------------------------------------------------------------- | :----------------------------------------------- | :-------------------------------------------------------- |
+| **TSAR**                                | Telonemia + **SAR**（不等鞭毛类 Stramenopiles、囊泡虫 Alveolata、有孔虫界 Rhizaria）        | 包含硅藻、褐藻、纤毛虫、疟原虫（顶复门）、甲藻、放射虫；SAR 估计涵盖多达**半数真核物种** | ⭐ 目前支持度最高的真核超群之一；多次发生红藻来源的次级质体内共生                         |
+| **Amorphea**                            | **后鞭毛生物（Opisthokonta：动物、真菌、领鞭毛虫）** + 变形虫门（Amoebozoa）+ Obazoa                | 多具单鞭毛或伪足运动形态；人类与所有多细胞动物均归属于此                     | 高度稳健单系群，与 CRuMs、Malawimonadida 等共同组成更宏大的 **Opimoda** 巨群假说 |
+| **Archaeplastida**（原始质体生物）              | 陆生植物与绿藻（Chloroplastida）、红藻（Rhodophyta，含非光合姐妹群 *Rhodelphis*）、灰藻（Glaucophyta） | ⭐ 源自约 15 亿年前一次**蓝细菌初级内共生**事件，获得原生叶绿体             | 多数系统发育分析支持 Cryptista 与其存在紧密亲缘关系                           |
+| **Discoba & Metamonada**（原 Excavata 拆分） | 眼虫、锥虫（Discoba）；贾第虫、毛滴虫（Metamonada）                                          | 许多成员具腹面摄食沟；Metamonada 多为厌氧寄生虫，线粒体退化为氢酶体或纺锤剩体     | 传统 Excavata 的单系性已瓦解，其摄食沟特征可能是 LECA 的祖先共征                  |
+| **Haptista & Cryptista**                | 定鞭金藻 / 颗石藻、中阳虫（Haptista）；隐藻（Cryptista）                                      | 海洋初级生产力重要贡献者，部分保留次级内共生核形体（nucleomorph）           | 过去归于 Chromalveolata，现证实分别与 TSAR 或 Archaeplastida 近缘       |
+| **CRuMs / Hemimastigophora / Provora**  | Collodictyonidae、Rigifilida、Mantamonas（CRuMs）；半鞭毛虫；捕食性微真核 Provora           | 自由生活异养原生生物，多为近年通过单细胞转录组与环境宏基因组新发现                | 代表真核深层树根附近的关键“孤儿分支”，是锁定 eToL 树根位置的决定性拼图                   |
 
 ## 5. 从“生命之树”到“生命之网”：HGT、内共生与病毒圈
 
